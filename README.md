@@ -9,17 +9,19 @@
 
 **Ernesto Investing AI** es una plataforma web integrada para análisis bursátil educativo basada en datos sintéticos con patrones realistas (anclados al cierre del 11 de noviembre de 2026). Amplía el prototipo de la Semana 4 con capacidades avanzadas de predicción, optimización multiobjetivo y simulación histórica de carteras.
 
-### Módulos del Sistema (9 en total)
-1. **Dashboard:** Visión general del mercado, tarjetas de índices/ETFs (SPY, QQQ, EPU), gráficos de velas interactivas de 120 sesiones (ECharts) y tabla de activos con filtros por grupo.
-2. **Watchlist y Alertas:** Seguimiento personalizado de activos con minigráficos de 60 sesiones y alertas configurables de precio y variación.
-3. **Trading Simulado:** Ejecución simulada de órdenes a mercado con validación de efectivo y persistencia en navegador (`localStorage`).
-4. **Leaderboard:** Clasificación en tiempo real de participantes de la liga calculada desde el rendimiento del portafolio.
-5. **Clasificación Binaria:** Mapa de calor de 26 activos × 18 modelos (11 Machine Learning + 7 Deep Learning) con señales binarias estrictas (`SUBE` / `BAJA`), panel de consenso y métricas de rendimiento.
-6. **Regresión a 30 Sesiones:** Proyección de series temporales de precios diarios a 30 sesiones futuras con banda de incertidumbre p10–p90, cono de volatilidad y métricas vs. persistencia.
-7. **Optimizador de Portafolios:** Visualización de la frontera eficiente de Markowitz (universo total vs. elegibles) y frentes de Pareto multiobjetivo NSGA-II (2 objetivos) y NSGA-III (3 objetivos con CVaR 95%).
-8. **Portafolios en 3 Niveles de Riesgo:** Selección de carteras Conservadora, Moderada y Agresiva con distribución de pesos, métricas de riesgo/retorno y justificación de selección por activo.
-9. **Backtesting de Portafolios:** Simulación histórica walk-forward de 252 sesiones con curvas de capital (base 100), drawdown, análisis comparativo frente a benchmarks (SPY, QQQ, EPU, 1/N) y bitácora de rebalanceos.
+### Módulos y Pantallas del Sistema (13 en total)
+1. **Dashboard (`index.html`):** Visión general del mercado, tarjetas de índices/ETFs (SPY, QQQ, EPU), gráficos de velas interactivas de 120 sesiones (ECharts) y tabla de activos con filtros por grupo.
+2. **Watchlist y Alertas (`watchlist.html`):** Seguimiento personalizado de activos con minigráficos de 60 sesiones y alertas configurables de precio y variación con plurales CLDR.
+3. **Trading Simulado (`trading.html`):** Ejecución simulada de órdenes a mercado con validación de efectivo y persistencia en navegador (`localStorage`).
+4. **Leaderboard (`leaderboard.html`):** Clasificación en tiempo real de participantes de la liga calculada desde el rendimiento del portafolio.
+5. **Clasificación Binaria (`clasificacion.html`):** Mapa de calor de 26 activos × 18 modelos (11 Machine Learning + 7 Deep Learning) con señales binarias estrictas (`SUBE` / `BAJA`), panel de consenso y métricas de rendimiento.
+6. **Regresión a 30 Sesiones (`regresion.html`):** Proyección de series temporales de precios diarios a 30 sesiones futuras con banda de incertidumbre p10–p90, cono de volatilidad y métricas vs. persistencia.
+7. **Optimizador de Portafolios (`optimizador.html`):** Visualización de la frontera eficiente de Markowitz (universo total vs. elegibles) y frentes de Pareto multiobjetivo NSGA-II (2 objetivos) y NSGA-III (3 objetivos con CVaR 95%).
+8. **Portafolios en 3 Niveles de Riesgo (`portafolios.html`):** Selección de carteras Conservadora, Moderada y Agresiva con distribución de pesos, métricas de riesgo/retorno y justificación de selección por activo.
+9. **Backtesting de Portafolios (`backtesting.html`):** Simulación histórica walk-forward de 252 sesiones con curvas de capital (base 100), drawdown, análisis comparativo frente a benchmarks (SPY, QQQ, EPU, 1/N) y bitácora de rebalanceos.
+10. **Pantallas de Soporte y Cuenta (`perfil.html`, `configuracion.html`, `ayuda.html`, `acercade.html`):** Gestión de perfil simulado, preferencias de idioma/zona horaria/tema, preguntas frecuentes y declaración ética.
 
+> 🌍 **Internacionalización (i18n / l10n):** Soporte para `es-PE`, `en-US`, `ar-EG` (`dir="rtl"` con CSS lógico), `ja-JP` (borrador) y `qu-PE` (borrador), selector por endónimos nativos, formatos `Intl`, husos horarios y pseudolocalización.
 > ⚠️ **Aviso de Integridad y Datos Sintéticos:** Este sistema tiene fines estrictamente académicos. Los precios, probabilidades, frentes evolutivos y predicciones son sintéticos/simulados y no constituyen asesoría financiera ni de inversión real.
 
 ---
@@ -79,27 +81,34 @@ ernesto-investing-ai-base-s13/
 ├── optimizador.html      # Módulo de optimización Markowitz y NSGA-II/III
 ├── portafolios.html      # Módulo de carteras en 3 niveles de riesgo
 ├── backtesting.html      # Módulo de evaluación histórica walk-forward
+├── perfil.html           # Perfil del inversionista simulado
+├── configuracion.html    # Preferencias de idioma, zona horaria y tema
+├── ayuda.html            # Preguntas frecuentes y glosario
+├── acercade.html         # Arquitectura, créditos y declaración ética
 ├── css/
-│   └── styles.css        # Hoja de estilos unificada con tokens claro/oscuro
+│   └── styles.css        # Hoja de estilos unificada con CSS lógico y claro/oscuro
 ├── js/
-│   ├── common.js         # Utilidades comunes, navegación, storage y shell
+│   ├── common.js         # Utilidades comunes, motor i18n/Intl, navegación y shell
+│   ├── i18n.js           # Kit base de internacionalización
+│   ├── clasificacion.js  # Lógica del módulo de clasificación
+│   ├── regresion.js      # Lógica de proyección 30d e incertidumbre
+│   ├── optimizador.js    # Lógica Markowitz / NSGA-II / NSGA-III
+│   ├── portafolios.js    # Lógica de perfiles de riesgo
+│   ├── backtesting.js    # Lógica walk-forward histórica
 │   └── stub.js           # Funciones auxiliares de carga inicial
+├── locales/              # Diccionarios BCP 47 (es-PE, en-US, ar-EG, ja-JP, qu-PE)
 ├── data/                 # 13 archivos JSON con los datos sintéticos oficiales
-│   ├── 01_universo_tickers.json
-│   ├── 02_precios_sinteticos_504d.json
-│   ├── 03_ohlcv_sintetico_120d.json
-│   ├── 04_matriz_correlacion_covarianza.json
-│   ├── 05_clasificadores_binarios.json
-│   ├── 06_regresores_precio_30d.json
-│   ├── 07_optimizador_markowitz_nsga.json
-│   ├── 08_portafolios_3_niveles_riesgo.json
-│   ├── 09_backtesting_portafolios.json
-│   ├── 10_dashboard_mercado.json
-│   ├── 11_watchlist_alertas_portafolio_demo.json
-│   ├── 12_leaderboard_liga.json
-│   └── 13_patrones_y_parametros.json
 ├── figma-src/            # Código exportado de Figma Make (sin editar)
-├── docs/                 # Documentación y especificaciones de la sesión
+├── test_integration.py   # Pruebas automáticas de estructura HTML e integridad JSON
+├── LICENSE               # Licencia del proyecto
+├── PROMPTS_USADOS.md     # Registro de prompts ESLBHP empleados
+├── AUDITORIA_CALIDAD_VERACIDAD.md # Auditoría de calidad y WCAG 2.2 AA
 ├── .gitignore            # Exclusión de temporales, dependencias y credenciales
 └── README.md             # Esta documentación
 ```
+
+---
+
+## 📄 6. Licencia
+
+Este proyecto se distribuye bajo los términos del archivo [LICENSE](LICENSE).
