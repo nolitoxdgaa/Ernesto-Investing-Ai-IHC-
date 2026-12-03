@@ -19,7 +19,7 @@
 3. **`03_CSV_Mediciones_y_Experimento/`** → Los 4 CSV requeridos (`medicion_truncados_desbordes_antes_despues.csv`, `ejercicio_13_2_auditoria_i18n_grupo.csv`, `ejercicio_13_3_experimento_CONSOLIDADO_GRUPO.csv`, `auditoria_i18n_sitios_reales.csv`).
 4. **`04_Notebook_Analisis_Ejecutado/`** → `ejercicio_13_3_analisis_internacionalizacion_EJECUTADO.ipynb` (100 % ejecutado con gráficos y conclusiones).
 5. **`05_Video_3_Minutos/`** → `GUION_VIDEO_3_MINUTOS.md` *(Aquí deben grabar/colocar su video `.mp4` o enlace final mostrando `es-PE`, `en-US` y `ar-EG`).*
-6. **`06_Lista_Revision_Avances/`** → `Lista_Revision_Avances_Proyecto_Final_S13.docx` *(Lista de verificación ya llenada; revisar y exportar a `.pdf` si se solicita).*
+6. **`06_Lista_Revision_Avances/`** → `Lista_Revision_Avances_Proyecto_Final_IHC_LLENADA.docx` *(Formato oficial R.1–R.6 llenado con evidencias reales: 22 S, 5 P, 0 N; completar integrantes/grupo y exportar a `.pdf`).*
 
 ### `02_Laboratorio_13/` *(Guía de Laboratorio L.6)*
 1. **`01_CSV_Mediciones_13_1_y_13_2/`** → CSVs del Ejercicio 13.1, 13.2 y medición antes/después del DOM.
