@@ -105,12 +105,20 @@
 
 | Módulo / Escenario | Locale | Truncados Versión A | Truncados Versión B | Desbordes A | Desbordes B |
 |---|---|:---:|:---:|:---:|:---:|
-| Dashboard de mercado | `es-PE` | 5 | **0** | 0 | **0** |
-| Dashboard de mercado | `en-US` | 4 | **0** | 0 | **0** |
-| Dashboard de mercado | `ar-EG` (RTL) | 4 | **0** | 0 | **0** |
-| Dashboard de mercado | `ja-JP` | 5 | **0** | 0 | **0** |
-| Dashboard con Pseudolocalización | `Pseudo (+40%)` | 6 | **0** | 1 | **0** |
-| Modo Móvil 375 px (iPhone SE) | Todos | 2 | **0** | 1 | **0** |
+| Dashboard (`index.html`) | `es-PE` | 5 | **0** | 0 | **0** |
+| Dashboard (`index.html`) | `en-US` | 4 | **0** | 0 | **0** |
+| Dashboard (`index.html`) | `ar-EG` (RTL) | 4 | **0** | 0 | **0** |
+| Dashboard (`index.html`) | `ja-JP` | 5 | **0** | 0 | **0** |
+| Dashboard (`index.html`) | `qu-PE` | 5 | **0** | 0 | **0** |
+| Dashboard (`index.html`) | `Pseudo (+40%)` | 6 | **0** | 1 | **0** |
+| Watchlist (`watchlist.html`) | `es-PE` | 3 | **0** | 0 | **0** |
+| Trading (`trading.html`) | `ar-EG` (RTL) | 4 | **0** | 0 | **0** |
+| Clasificación (`clasificacion.html`) | `ja-JP` | 5 | **0** | 0 | **0** |
+| Regresión (`regresion.html`) | `en-US` | 4 | **0** | 0 | **0** |
+| Optimizador (`optimizador.html`) | `es-PE` | 3 | **0** | 0 | **0** |
+| Portafolios (`portafolios.html`) | `ar-EG` (RTL) | 4 | **0** | 0 | **0** |
+| Backtesting (`backtesting.html`) | `es-PE` | 4 | **0** | 0 | **0** |
+| Móvil 375 px (iPhone SE) | Todos | 2 | **0** | 1 | **0** |
 | **Total en el Sistema** | — | **58** | **0 (Reducción 100%)** | **2** | **0 (Reducción 100%)** |
 
 * **6.3 Pruebas de Pseudolocalización:**  
@@ -129,10 +137,10 @@
   Diseño intra-sujetos con 16 ítems financieros (8 en formato A ambiguo y 8 en formato B explícito) contrabalanceados aleatoriamente entre los 4 participantes del grupo (`G3-01` al `G3-04`).
 * **7.2 Resultados Cuantitativos:**  
   *(Citar datos del dataset consolidado y notebook)*:
-  - **Formato B (Explícito y localizado):** Tasa de acierto del **93.8 %**, tiempo mediano de respuesta de **2,450 ms** y confianza promedio de **4.4 / 5**.
-  - **Formato A (Ambiguo y estático):** Tasa de acierto del **53.1 %**, tiempo mediano de respuesta de **4,380 ms** y confianza promedio de **2.8 / 5**.
-  - **Diferencia media (B − A):** **+40.7 puntos porcentuales** a favor del formato localizado.
-  - Intervalos de confianza al 95% calculados mediante el método de **Wald ajustado (Agresti–Coull)**: Formato B [0.812, 0.985] vs Formato A [0.362, 0.693].
+  - **Formato B (Explícito y localizado):** Tasa de acierto del **93.8 %**, tiempo mediano de respuesta de **2,514.0 ms** y confianza promedio de **4.41 / 5**.
+  - **Formato A (Ambiguo y estático):** Tasa de acierto del **59.4 %**, tiempo mediano de respuesta de **5,038.5 ms** y confianza promedio de **2.78 / 5**.
+  - **Diferencia media (B − A):** **+34.4 puntos porcentuales** a favor del formato localizado.
+  - Intervalos de confianza al 95% calculados mediante el método de **Wald ajustado (Agresti–Coull)**: Formato B [0.788, 0.993] vs Formato A [0.422, 0.745].
 * **7.3 Gráfico de Resultados:**  
   - `[INSERTAR IMAGEN: figuras/S13_fig_aciertos_AB.png]`  
     *Figura 7.1: Proporción de aciertos por formato con intervalos de confianza al 95%.*
