@@ -15,7 +15,7 @@
 
 ### `01_Trabajo_Grupal/` *(Especificaciones G.7 — Proyecto Final Investing AI Internacionalizado)*
 1. **`01_Repositorio_y_Sitio_Publicado/`** → `ENLACES_PROYECTO_PUBLICADO.md` (URLs listas para copiar al aula virtual).
-2. **`02_Documento_Proyecto_10_Capitulos/`** → **`Informe_Proyecto_Investing_AI_S13_10_Capitulos.docx`** (ya incluye portada, los 10 capítulos redactados con los datos reales medidos, tablas y **todas las imágenes/diagramas incrustados**). *Solo falta colocar sus apellidos/códigos y guardar como `.pdf`.*
+2. **`02_Documento_Proyecto_10_Capitulos/`** → **`Informe_Proyecto_Investing_AI_S13_10_Capitulos.docx`** (optimizado ≤ 10 páginas con los 10 capítulos, tablas y **todas las imágenes/diagramas incrustados**). *Solo falta colocar sus apellidos/códigos y exportar a `.pdf`.*
 3. **`03_CSV_Mediciones_y_Experimento/`** → Los 4 CSV requeridos (`medicion_truncados_desbordes_antes_despues.csv`, `ejercicio_13_2_auditoria_i18n_grupo.csv`, `ejercicio_13_3_experimento_CONSOLIDADO_GRUPO.csv`, `auditoria_i18n_sitios_reales.csv`).
 4. **`04_Notebook_Analisis_Ejecutado/`** → `ejercicio_13_3_analisis_internacionalizacion_EJECUTADO.ipynb` (100 % ejecutado con gráficos y conclusiones).
 5. **`05_Video_3_Minutos/`** → `GUION_VIDEO_3_MINUTOS.md` *(Aquí deben grabar/colocar su video `.mp4` o enlace final mostrando `es-PE`, `en-US` y `ar-EG`).*
@@ -26,7 +26,7 @@
 2. **`02_CSV_Experimento_13_3_Participantes/`** → CSVs individuales de los 4 participantes (`G3-01` a `G3-04`), consolidado grupal y auditoría de 14 sitios.
 3. **`03_Notebook_Ejecutado/`** → `ejercicio_13_3_analisis_internacionalizacion_EJECUTADO.ipynb`.
 4. **`04_Sitio_Investing_AI_i18n_URL/`** → `ENLACES_SITIO_LAB13.md`.
-5. **`05_Informe_Breve_Max_4_Paginas/`** → **`Informe_Breve_Lab13_Internacionalizacion_Max4Pag.docx`** *(Compacto en ≤ 4 páginas con capturas/gráficos ya incrustados. Completar datos del equipo y exportar a `.pdf`).*
+5. **`05_Informe_Breve_Max_4_Paginas/`** → **`Informe_Breve_Lab13_Internacionalizacion_Max4Pag.docx`** *(Compacto en ≤ 4 páginas cubriendo L.1–L.7 y L.12 con capturas/gráficos ya incrustados. Completar datos del equipo y exportar a `.pdf`).*
 
 ---
 
