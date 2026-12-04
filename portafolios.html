@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Portafolios en 3 niveles de riesgo · Ernesto Investing AI</title>
+  <title>Portafolios por riesgo · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="js/vendor/echarts.min.js"></script>
 </head>
 <body data-page="portafolios">
-<main>
-  <h1>Portafolios en 3 niveles de riesgo</h1>
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <h1 tabindex="-1" data-i18n="portafolios_title">Portafolios por riesgo</h1>
   <p class="aviso top" role="note">
     <strong>Datos sintéticos · carteras simuladas</strong> (construidas desde la frontera de Pareto multiobjetivo con restricción máxima de 25 % por activo individual).
   </p>
@@ -32,8 +37,6 @@
       <a href="backtesting.html" class="btn-nav">Ver Backtesting histórico de las 3 carteras →</a>
     </div>
   </section>
-
-  <script src="js/common.js?v=s13_3"></script>
   <script src="js/portafolios.js"></script>
 </main>
 </body>

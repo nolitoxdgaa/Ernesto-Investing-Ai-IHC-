@@ -4,11 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Perfil de inversionista · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="perfil">
-<main>
-  <h1 data-i18n="perfil_title">Perfil de inversionista</h1>
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <h1 tabindex="-1" data-i18n="perfil_title">Perfil de inversionista</h1>
+  <div id="storage-note-box" class="storage-note"><span>🔒 Almacenamiento local: su Lista de seguimiento, alertas, órdenes simuladas y preferencias se guardan únicamente en este navegador (localStorage); otro dispositivo o perfil empieza limpio.</span><a class="btn sm" href="configuracion.html">Gestionar datos locales</a></div>
   <p class="lead" data-i18n="perfil_desc">Gestión de cuenta simulada, tolerancia al riesgo y estadísticas de desempeño.</p>
 
   <div class="grid" style="margin-bottom:1.5rem">
@@ -63,7 +69,6 @@
     </div>
   </div>
 </main>
-<script src="js/common.js?v=s13_3"></script>
 <script>
 window.init = async () => {
   const w = await loadJSON("11_watchlist_alertas_portafolio_demo.json");

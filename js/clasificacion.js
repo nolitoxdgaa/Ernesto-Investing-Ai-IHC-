@@ -15,13 +15,31 @@
     grpSelect.innerHTML = `<option value="">Todos los grupos (26 activos)</option>` + 
       groups.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join("");
 
-    grpSelect.addEventListener("change", () => renderHeatmap());
+    function syncClsFromUrl(focusH1) {
+      const p = EIA.getParams();
+      const qt = p.get("t");
+      const qg = p.get("grupo") || "";
+      const qf = p.get("fam") || "ALL";
+      const allT = U.map(u => u.ticker);
+      if (qt && !allT.includes(qt)) { EIA.showInvalidRoute(qt); selTicker = "AAPL"; }
+      else { EIA.clearInvalidRoute(); if (qt) selTicker = qt; }
+      grpSelect.value = [...grpSelect.options].some(o => o.value === qg) ? qg : "";
+      document.querySelectorAll("input[name=fam]").forEach(r => { r.checked = r.value === qf; });
+      if (!qt || allT.includes(qt)) EIA.updateTitleAndCrumbs(selTicker);
+      renderHeatmap();
+      if (focusH1) EIA.focusHeading();
+    }
+    grpSelect.addEventListener("change", () => {
+      EIA.replaceParam({ grupo: grpSelect.value || null }, selTicker);
+      renderHeatmap();
+    });
     document.querySelectorAll("input[name=fam]").forEach(r => {
-      r.addEventListener("change", () => renderHeatmap());
+      r.addEventListener("change", () => { EIA.replaceParam({ fam: r.value === "ALL" ? null : r.value }, selTicker); renderHeatmap(); });
     });
 
-    renderHeatmap();
+    syncClsFromUrl(false);
     renderMetricsTable();
+    window.addEventListener("popstate", () => syncClsFromUrl(true));
     window.onLocaleChange = () => { renderHeatmap(); renderMetricsTable(); };
   };
 
@@ -131,7 +149,7 @@
           <h2 style="margin:0 0 .2rem">${selTicker} · Consenso</h2>
           <p class="mut" style="margin:0;font-size:.88rem">${esc(u.nombre)} · ${esc(u.grupo)} (${esc(u.sector)})</p>
         </div>
-        <a href="regresion.html?ticker=${selTicker}" class="btn-nav" title="Ver proyección de precios de ${selTicker}">
+        <a href="regresion.html?t=${selTicker}" class="btn-nav" title="Ver proyección de precios de ${selTicker}">
           Ver Regresión →
         </a>
       </div>

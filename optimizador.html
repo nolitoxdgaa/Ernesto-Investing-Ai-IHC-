@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Optimizador riesgo–retorno · Ernesto Investing AI</title>
+  <title>Optimizador de portafolios · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="js/vendor/echarts.min.js"></script>
 </head>
 <body data-page="optimizador">
-<main>
-  <h1>Optimizador de portafolios (Markowitz, NSGA-II y NSGA-III)</h1>
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <h1 tabindex="-1" data-i18n="opt_title">Optimizador de portafolios</h1>
   
   <!-- Aviso permanente de simulación exigido por Anexo A (P05) -->
   <p class="aviso top" role="alert">
@@ -17,7 +22,7 @@
   </p>
 
   <p class="lead">
-    Este módulo sintetiza las predicciones de los módulos anteriores: combina la frontera clásica de Markowitz con optimizaciones multiobjetivo modernas para los <strong>12 activos elegibles</strong> (aquellos con consenso binario SUBE y retorno proyectado positivo a 30 días).
+    Este módulo sintetiza las predicciones de los módulos anteriores: combina la frontera clásica de Markowitz con optimizaciones multiobjetivo modernas para los <strong>12 activos elegibles</strong> (aquellos con consenso binario SUBE y retorno proyectado positivo a 30 sesiones).
   </p>
 
   <!-- Controles e interruptores de series (P05 Requisito 2) -->
@@ -94,8 +99,6 @@
       <table id="tbl-opt-points"></table>
     </div>
   </details>
-
-  <script src="js/common.js?v=s13_3"></script>
   <script src="js/optimizador.js"></script>
 </main>
 </body>

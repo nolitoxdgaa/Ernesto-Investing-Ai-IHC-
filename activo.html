@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Detalle de activo · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/vendor/echarts.min.js"></script>
+</head>
+<body data-page="activo">
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem">
+    <h1 tabindex="-1" id="act-h1" data-i18n="activo_title">Detalle de activo</h1>
+    <div class="row" style="gap:.4rem">
+      <button id="btn-follow" type="button" class="primary">☆ Seguir activo (S)</button>
+      <a id="lnk-alert" class="btn" href="watchlist.html">🔔 Crear alerta</a>
+      <a id="lnk-comp" class="btn" href="comparador.html">⚖ Comparar</a>
+      <a id="lnk-trade" class="btn" href="trading.html">💼 Operar (simulado)</a>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem">
+    <div class="row" style="align-items:center;justify-content:space-between">
+      <div>
+        <label for="sel-act">Cambiar activo inspeccionado:</label>
+        <select id="sel-act" style="min-width:16rem"></select>
+      </div>
+      <div>
+        <span style="font-weight:600;font-size:.9rem;display:block;margin-bottom:.2rem">Rango de sesiones:</span>
+        <div class="seg" role="radiogroup" aria-label="Rango de sesiones históricas">
+          <label><input type="radio" name="rng" value="30"><span>30 sesiones</span></label>
+          <label><input type="radio" name="rng" value="60"><span>60 sesiones</span></label>
+          <label><input type="radio" name="rng" value="120" checked><span>120 sesiones</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" id="act-kpis" style="min-height:6.8rem;margin-bottom:1rem">
+    <div class="card kpi"><div class="mut">Último precio sintético</div><div class="v">…</div></div>
+    <div class="card kpi"><div class="mut">Rango del periodo</div><div class="v">…</div></div>
+    <div class="card kpi"><div class="mut">Volumen y riesgo</div><div class="v">…</div></div>
+  </div>
+
+  <div class="two">
+    <section class="card">
+      <h2 style="margin-top:0">Velas OHLC y volumen negociado (sintético)</h2>
+      <div id="act-chart" class="chart" style="height:25rem;min-height:25rem" role="img" aria-label="Gráfico de velas y volumen del activo"></div>
+    </section>
+
+    <aside class="card" id="model-card" aria-live="polite">
+      <h2 style="margin-top:0">Ficha integrada de modelos (30 sesiones)</h2>
+      <p class="mut">Cargando señales de clasificación y regresión…</p>
+    </aside>
+  </div>
+</main>
+<script src="js/activo.js?v=w14"></script>
+</body>
+</html>

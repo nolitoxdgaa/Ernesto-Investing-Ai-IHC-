@@ -31,7 +31,16 @@
       chartInstances.forEach(c => { if(c && !c.isDisposed()) c.resize(); });
     });
 
-    renderPortfolios();
+    function syncPortUrl(focusH1) {
+      const niv = EIA.getParams().get("nivel");
+      if (niv && !D.niveles.some(x => x.nivel.toLowerCase() === niv.toLowerCase())) EIA.showInvalidRoute(niv);
+      else EIA.clearInvalidRoute();
+      EIA.updateTitleAndCrumbs(niv || "");
+      renderPortfolios();
+      if (focusH1) EIA.focusHeading();
+    }
+    window.addEventListener("popstate", () => syncPortUrl(true));
+    syncPortUrl(false);
     window.onLocaleChange = () => renderPortfolios();
   };
 
@@ -48,7 +57,7 @@
       const weightsSorted = Object.entries(nivelData.pesos).sort((a,b) => b[1] - a[1]);
 
       return `
-        <article class="card pcard" style="border-top:5px solid ${borderColor};display:flex;flex-direction:column;justify-content:space-between">
+        <article class="card pcard" data-nivel="${nivelData.nivel}" onclick="if(!event.target.closest('button,a')){EIA.pushParam({nivel:'${nivelData.nivel}'},'${nivelData.nivel}')}" style="border-top:5px solid ${borderColor};display:flex;flex-direction:column;justify-content:space-between">
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem">
               <h2 style="margin:0">${esc(nivelData.nivel)}</h2>

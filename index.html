@@ -1,29 +1,180 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
-<body data-page="dashboard"><main>
-<h1 data-i18n="dash_title">Dashboard de mercado</h1>
-<div class="grid" id="kpis" aria-live="polite"></div>
-<h2 data-i18n="candles_title">Velas del activo (últimas 120 sesiones sintéticas)</h2>
-<div class="row"><div><label for="sel" data-i18n="asset_label">Activo</label><select id="sel"></select></div><div><label for="grp" data-i18n="filter_group">Filtrar tabla por grupo</label><select id="grp"><option value="" data-i18n="all_groups">Todos</option></select></div></div>
-<div id="chart" class="chart" role="img" aria-label="Gráfico de velas del activo seleccionado"></div>
-<h2 data-i18n="universe_title">Universo de 26 activos</h2>
-<div class="tw"><table><caption class="mut" style="text-align:start;padding:.4rem" data-i18n="table_caption">Variaciones y riesgo (datos sintéticos)</caption><thead><tr><th scope="col" data-i18n="col_ticker">Ticker</th><th scope="col" class="l" data-i18n="col_group">Grupo</th><th scope="col" data-i18n="col_last">Último</th><th scope="col">1 d</th><th scope="col">5 d</th><th scope="col">1 m</th><th scope="col">3 m</th><th scope="col" data-i18n="col_vol">Vol. anual</th><th scope="col" data-i18n="col_beta">Beta</th></tr></thead><tbody id="tb"></tbody></table></div>
-<script src="js/common.js?v=s13_3_3"></script>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Panel de mercado · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/vendor/echarts.min.js"></script>
+</head>
+<body data-page="dashboard">
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <h1 tabindex="-1" data-i18n="dash_title">Panel de mercado</h1>
+  <div class="grid" id="kpis" aria-live="polite">
+    <div class="card kpi"><div class="mut">SPY · SPDR S&amp;P 500 ETF</div><div class="v">…</div><div class="mut">Cargando datos sintéticos…</div></div>
+    <div class="card kpi"><div class="mut">QQQ · Invesco QQQ</div><div class="v">…</div><div class="mut">Cargando datos sintéticos…</div></div>
+    <div class="card kpi"><div class="mut">EPU · iShares MSCI Peru</div><div class="v">…</div><div class="mut">Cargando datos sintéticos…</div></div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin-top:1rem">
+    <h2 style="margin:0" data-i18n="candles_title">Velas del activo (últimas 120 sesiones sintéticas)</h2>
+    <div class="row" style="gap:.4rem">
+      <a id="lnk-det" class="btn sm primary" href="activo.html?t=AAPL">🔎 Ver Detalle de activo</a>
+      <a id="lnk-cmp" class="btn sm" href="comparador.html?activos=AAPL,SPY">⚖ Comparar con SPY</a>
+      <button id="btn-seg-top" type="button" class="btn sm">☆ Seguir (S)</button>
+    </div>
+  </div>
+
+  <div class="row" style="margin:.5rem 0">
+    <div><label for="sel" data-i18n="asset_label">Activo</label><select id="sel"></select></div>
+    <div><label for="grp" data-i18n="filter_group">Filtrar por grupo</label><select id="grp"><option value="" data-i18n="all_groups">Todos los grupos</option></select></div>
+  </div>
+
+  <div id="chart" class="chart" role="img" aria-label="Gráfico de velas del activo seleccionado"></div>
+
+  <h2 data-i18n="universe_title">Universo de 26 activos</h2>
+  <p class="mut" style="margin:.1rem 0 .5rem;font-size:.86rem">Consejo: haga clic en un ticker para ir a su <strong>Detalle de activo</strong>, o use clic derecho / <kbd>Shift+F10</kbd> / tecla <kbd>S</kbd> sobre cualquier fila.</p>
+  <div class="tw">
+    <table>
+      <caption class="mut" style="text-align:start;padding:.4rem" data-i18n="table_caption">Variaciones y riesgo (datos sintéticos)</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-i18n="col_ticker">Ticker</th>
+          <th scope="col" class="l" data-i18n="col_group">Grupo</th>
+          <th scope="col" data-i18n="col_last">Último (USD)</th>
+          <th scope="col">1 d</th>
+          <th scope="col">5 d</th>
+          <th scope="col">1 m</th>
+          <th scope="col">3 m</th>
+          <th scope="col" data-i18n="col_vol">Vol. anual</th>
+          <th scope="col" data-i18n="col_beta">Beta</th>
+          <th scope="col" data-i18n="col_actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+</main>
 <script>
-let D,O,ch;
-function renderKpis(){ $("#kpis").innerHTML=["SPY","QQQ","EPU"].map(sym=>{const d=D.find(x=>x.ticker===sym);return `<div class="card kpi"><div class="mut">${sym} · ${d.nombre}</div><div class="v">${fmt.usd(d.ultimo)}</div><div class="${fmt.cls(d.var_1d_pct)}">${fmt.pct(d.var_1d_pct)} ${window.t('today')}</div></div>`}).join(""); }
-window.init=async()=>{ D=await loadJSON("10_dashboard_mercado.json"); O=await loadJSON("03_ohlcv_sintetico_120d.json");
- renderKpis();
- $("#sel").innerHTML=D.map(d=>`<option>${d.ticker}</option>`).join(""); const gs=[...new Set(D.map(d=>d.grupo))]; $("#grp").insertAdjacentHTML("beforeend",gs.map(g=>`<option>${g}</option>`).join(""));
- $("#sel").onchange=draw; $("#grp").onchange=table; table(); draw(); window.addEventListener("resize",()=>ch&&ch.resize()); window.onTheme=draw;
- window.onLocaleChange=()=>{ renderKpis(); table(); draw(); };
- window.onTZChange=()=>{ draw(); };
+let D, O, ch;
+
+function renderKpis() {
+  $("#kpis").innerHTML = ["SPY", "QQQ", "EPU"].map(sym => {
+    const d = D.find(x => x.ticker === sym);
+    return `<div class="card kpi" data-ticker="${sym}"><div class="mut"><a href="activo.html?t=${sym}" style="color:inherit;font-weight:600">${sym}</a> · ${d.nombre}</div><div class="v">${fmt.usd(d.ultimo)}</div><div class="${fmt.cls(d.var_1d_pct)}">${fmt.pct(d.var_1d_pct)} ${window.t('today')}</div></div>`;
+  }).join("");
+}
+
+function syncLinks(tk) {
+  window.__activeTicker = tk;
+  $("#lnk-det").href = `activo.html?t=${encodeURIComponent(tk)}`;
+  $("#lnk-det").textContent = `🔎 Detalle de ${tk}`;
+  $("#lnk-cmp").href = `comparador.html?activos=${encodeURIComponent(tk)},SPY`;
+  const w = store("eia_watch") || ["NVDA", "SPY", "EPU", "SCCO", "XLK"];
+  $("#btn-seg-top").textContent = w.includes(tk) ? `★ Siguiendo ${tk} (S)` : `☆ Seguir ${tk} (S)`;
+}
+
+function applyStateFromUrl(focusH1) {
+  const p = EIA.getParams();
+  const reqT = p.get("t");
+  const reqG = p.get("grupo") || "";
+  const validTickers = D.map(x => x.ticker);
+
+  if (reqT && !validTickers.includes(reqT)) {
+    EIA.showInvalidRoute(reqT);
+    $("#sel").value = "AAPL";
+  } else {
+    EIA.clearInvalidRoute();
+    $("#sel").value = reqT || "AAPL";
+  }
+  $("#grp").value = [...$("#grp").options].some(o => o.value === reqG) ? reqG : "";
+  const curT = $("#sel").value;
+  if (!reqT || validTickers.includes(reqT)) {
+    EIA.updateTitleAndCrumbs(reqT ? curT : "");
+  }
+  syncLinks(curT);
+  table();
+  draw();
+  if (focusH1) EIA.focusHeading();
+}
+
+function table() {
+  const g = $("#grp").value;
+  const w = store("eia_watch") || ["NVDA", "SPY", "EPU", "SCCO", "XLK"];
+  const rows = D.filter(d => !g || d.grupo === g);
+  if (!rows.length) {
+    $("#tb").innerHTML = `<tr><td colspan="10" class="l mut">No hay activos para el filtro seleccionado.</td></tr>`;
+    return;
+  }
+  $("#tb").innerHTML = rows.map(d => {
+    const sig = w.includes(d.ticker);
+    return `<tr tabindex="0" data-ticker="${d.ticker}">
+      <th scope="row"><a href="activo.html?t=${encodeURIComponent(d.ticker)}"><strong>${d.ticker}</strong></a></th>
+      <td class="l">${d.grupo}</td>
+      <td>${fmt.n(d.ultimo)}</td>
+      ${["var_1d_pct","var_5d_pct","var_1m_pct","var_3m_pct"].map(k => `<td class="${fmt.cls(d[k])}">${fmt.pct(d[k])}</td>`).join("")}
+      <td>${fmt.n(d.volatilidad_anual_pct, 1)} %</td>
+      <td>${fmt.n(d.beta_vs_SPY, 2)}</td>
+      <td><button type="button" class="sm" data-seg="${d.ticker}" aria-label="${sig ? 'Dejar de seguir' : 'Seguir'} ${d.ticker}">${sig ? "★" : "☆"}</button></td>
+    </tr>`;
+  }).join("");
+  $$("[data-seg]", $("#tb")).forEach(b => b.onclick = () => EIA.toggleFollowTicker(b.dataset.seg));
+}
+
+function draw() {
+  const tk = $("#sel").value, s = O.series[tk], el = $("#chart");
+  syncLinks(tk);
+  if (!window.echarts || !s) { el.textContent = "Gráfico no disponible."; return; }
+  if (ch) ch.dispose();
+  ch = echarts.init(el);
+  const dark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
+  const tc = dark ? "#e9eff5" : "#14202e";
+  ch.setOption({
+    animation: false,
+    textStyle: { color: tc },
+    tooltip: { trigger: "axis" },
+    grid: { left: 58, right: 18, top: 20, bottom: 45 },
+    xAxis: { type: "category", data: O.fechas, axisLabel: { color: tc } },
+    yAxis: { scale: true, axisLabel: { color: tc }, splitLine: { lineStyle: { color: dark ? "#2c3a49" : "#d3dce6" } } },
+    dataZoom: [{ type: "inside" }, { type: "slider", height: 18 }],
+    series: [{ type: "candlestick", name: tk, data: s.o.map((o, i) => [o, s.c[i], s.l[i], s.h[i]]),
+      itemStyle: { color: "#0a7d3c", color0: "#b3261e", borderColor: "#0a7d3c", borderColor0: "#b3261e" } }]
+  });
+}
+
+window.init = async () => {
+  D = await loadJSON("10_dashboard_mercado.json");
+  O = await loadJSON("03_ohlcv_sintetico_120d.json");
+  renderKpis();
+  $("#sel").innerHTML = D.map(d => `<option value="${d.ticker}">${d.ticker} — ${d.nombre}</option>`).join("");
+  const gs = [...new Set(D.map(d => d.grupo))];
+  $("#grp").insertAdjacentHTML("beforeend", gs.map(g => `<option value="${g}">${g}</option>`).join(""));
+
+  $("#sel").onchange = () => {
+    EIA.clearInvalidRoute();
+    const tk = $("#sel").value;
+    EIA.pushParam({ t: tk }, tk);
+    draw();
+  };
+  $("#grp").onchange = () => {
+    EIA.replaceParam({ grupo: $("#grp").value || null }, $("#sel").value);
+    table();
+  };
+  $("#btn-seg-top").onclick = () => EIA.toggleFollowTicker($("#sel").value);
+
+  window.addEventListener("popstate", () => applyStateFromUrl(true));
+  window.addEventListener("resize", () => ch && ch.resize());
+  window.onTheme = draw;
+  window.onLocaleChange = () => { renderKpis(); table(); draw(); };
+  window.onExternalDataChange = () => { syncLinks($("#sel").value); table(); };
+
+  applyStateFromUrl(false);
 };
-function table(){ const g=$("#grp").value; $("#tb").innerHTML=D.filter(d=>!g||d.grupo===g).map(d=>`<tr><th scope="row">${d.ticker}</th><td class="l">${d.grupo}</td><td>${fmt.n(d.ultimo)}</td>${["var_1d_pct","var_5d_pct","var_1m_pct","var_3m_pct"].map(k=>`<td class="${fmt.cls(d[k])}">${fmt.pct(d[k])}</td>`).join("")}<td>${d.volatilidad_anual_pct} %</td><td>${d.beta_vs_SPY}</td></tr>`).join(""); }
-function draw(){ const t=$("#sel").value,s=O.series[t]; const el=$("#chart"); if(!window.echarts){el.textContent="No se pudo cargar ECharts (se requiere conexión).";return}
- if(ch)ch.dispose(); ch=echarts.init(el); const dark=document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches); const tc=dark?"#e9eff5":"#14202e";
- ch.setOption({animation:false,textStyle:{color:tc},tooltip:{trigger:"axis"},grid:{left:55,right:15,top:20,bottom:45},xAxis:{type:"category",data:O.fechas,axisLabel:{color:tc}},yAxis:{scale:true,axisLabel:{color:tc},splitLine:{lineStyle:{color:dark?"#2c3a49":"#d3dce6"}}},
-  dataZoom:[{type:"inside"},{type:"slider",height:18}],series:[{type:"candlestick",name:t,data:s.o.map((o,i)=>[o,s.c[i],s.l[i],s.h[i]]),itemStyle:{color:"#0a7d3c",color0:"#b3261e",borderColor:"#0a7d3c",borderColor0:"#b3261e"}}]}); }
-</script></main></body></html>
+</script>
+</body>
+</html>

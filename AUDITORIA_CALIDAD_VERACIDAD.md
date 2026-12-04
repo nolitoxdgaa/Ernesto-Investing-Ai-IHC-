@@ -103,3 +103,23 @@ Las siguientes pruebas deben ser confirmadas directamente en el navegador por lo
 - ✅ **Cero números hardcodeados en la lógica:** Todas las tablas y gráficos se pueblan iterando sobre los objetos cargados vía `loadJSON()`.
 - ✅ **Interpretación honesta del backtesting:** El bloque de texto generado expone que las carteras obtuvieron un retorno inferior al mercado debido a la baja persistencia de los clasificadores (52–58%) y costos de transacción.
 - ✅ **Internacionalización y formateo con Intl:** El sistema implementa formateadores `Intl.NumberFormat` e `Intl.DateTimeFormat` según el locale `es-PE` o `en-US`.
+
+
+---
+
+## 7. Actualización de Auditoría — Semana 14 (Modelo Conceptual, Web-First, CLS y PWA)
+
+> **Fecha de actualización:** 4 de diciembre de 2026  
+> **Punto de partida:** commit `d8bd772` (`w14-antes`) → versión final de 17 pantallas (`w14-despues`).
+
+| Criterio Semana 14 | Estado | Evidencia Verificada en Código y Pruebas |
+|:-------------------|:------:|:-----------------------------------------|
+| **Modelo conceptual y glosario único (G.5.1)** | ✅ Cumplido | 8 objetos del dominio explícitos; unificación total de «Regresión a 30 sesiones» en las 17 páginas y 5 archivos `locales/*.json` (cero apariciones residuales de «Regresión 30 días»). |
+| **Separación Predicción vs. Recomendación (G.4 / G.5.1)** | ✅ Cumplido | `recomendaciones.html` + `js/recomendaciones.js` documentan la regla derivada sobre Clasificación + Regresión a 30 sesiones y resaltan **Señales en conflicto**. |
+| **Transparencia de persistencia local (G.4 Cuenta)** | ✅ Cumplido | Aviso `#storage-note-box` visible en `watchlist`, `trading`, `ordenes`, `recomendaciones`, `perfil` y `configuracion`, con vaciado explícito de `localStorage`. |
+| **Comportamiento Web e History API (G.5.2)** | ✅ Cumplido | `EIA.pushParam` / `EIA.replaceParam` + `popstate` en 8+ módulos, `document.title` único por vista, migas `#migas-wrap`, foco al `<h1>` y rutas inválidas (`?t=ZZZZ`, `404.html`). |
+| **Adaptabilidad responsiva (G.5.2)** | ✅ Cumplido | `0 px` de desborde horizontal verificado automáticamente en las 17 páginas a `1366`, `768` y `375` px (`PRUEBA_TECNICA_BOT`). |
+| **Estabilidad visual CLS ≤ 0,10 (G.5.3)** | ✅ Cumplido | Hidratación sincrónica de `header.top` y `#migas-wrap` antes de `<main>`, alturas reservadas CSS y copia local `js/vendor/echarts.min.js`. |
+| **Aceleradores sin exclusión (G.5.4)** | ✅ Cumplido | `Ctrl+K` / `/` (+ botón Buscar), menú contextual por clic derecho o `Shift+F10`, tecla `S`, `Ctrl+Z` (+ botón Deshacer en toast) y arrastre con botón alternativo (WCAG 2.5.7), sin secuestrar atajos del navegador. |
+| **PWA y aviso sin conexión (G.5.5)** | ✅ Cumplido | `manifest.webmanifest`, íconos `192`/`512` px y `sw.js` con precaché de las 17 vistas + 13 JSON y franja `#offline-banner` citando fecha de corte `2026-11-11`. |
+| **Integridad de participantes y créditos (G.10)** | ✅ Cumplido | Crédito CC BY 4.0 al Prof. Ernesto D. Cancho-Rodríguez y referencia documental al Equipo A (`5619db6`); modelo mental declarado «sin evidencia» al no inventar entrevistas. |

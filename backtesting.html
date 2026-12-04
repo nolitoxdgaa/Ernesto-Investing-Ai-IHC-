@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Backtesting walk-forward · Ernesto Investing AI</title>
+  <title>Backtesting histórico · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="js/vendor/echarts.min.js"></script>
 </head>
 <body data-page="backtesting">
-<main>
-  <h1>Backtesting de portafolios (Walk-forward de 252 sesiones)</h1>
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <h1 tabindex="-1" data-i18n="backtesting_title">Backtesting histórico</h1>
   <p class="aviso top" role="note">
     <strong>Datos sintéticos · evaluación histórica simulada</strong> (evaluación fuera de muestra sin mirar el futuro; el rendimiento histórico simulado no garantiza resultados futuros).
   </p>
@@ -52,8 +57,6 @@
   </div>
   <ol class="tl" id="tl" aria-label="Fechas de rebalanceo periódico"></ol>
   <div class="card" id="rb" aria-live="polite" style="margin-top:.5rem"></div>
-
-  <script src="js/common.js?v=s13_3"></script>
   <script src="js/backtesting.js"></script>
 </main>
 </body>

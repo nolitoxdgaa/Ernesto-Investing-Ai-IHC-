@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Historial de órdenes · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="ordenes">
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+    <h1 tabindex="-1" data-i18n="ordenes_title">Historial de órdenes</h1>
+    <div class="row" style="gap:.4rem">
+      <span class="tag sim">SIMULADO · SIN DINERO REAL</span>
+      <a class="btn primary sm" href="trading.html">+ Nueva orden en Trading simulado</a>
+    </div>
+  </div>
+  <div id="storage-note-box" class="storage-note"><span>🔒 Almacenamiento local: su Lista de seguimiento, alertas, órdenes simuladas y preferencias se guardan únicamente en este navegador (localStorage); otro dispositivo o perfil empieza limpio.</span><a class="btn sm" href="configuracion.html">Gestionar datos locales</a></div>
+
+  <div class="card" style="margin-bottom:1rem">
+    <div class="row" style="justify-content:space-between;align-items:end">
+      <div>
+        <label for="ord-side">Filtrar por tipo de operación:</label>
+        <select id="ord-side" style="max-width:14rem">
+          <option value="">Todas las órdenes</option>
+          <option value="COMPRA">Compras simuladas</option>
+          <option value="VENTA">Ventas simuladas</option>
+        </select>
+      </div>
+      <button id="btn-clear-ord" type="button" class="sm">Limpiar historial (con Deshacer)</button>
+    </div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" class="l">Fecha y hora local</th>
+          <th scope="col">Naturaleza</th>
+          <th scope="col">Operación</th>
+          <th scope="col">Activo</th>
+          <th scope="col">Cantidad</th>
+          <th scope="col">Precio (USD)</th>
+          <th scope="col">Monto total</th>
+        </tr>
+      </thead>
+      <tbody id="ord-tb"></tbody>
+    </table>
+  </div>
+</main>
+<script>
+const SEED_ORDERS = [
+  { fecha: "2026-11-10T14:30:00Z", lado: "COMPRA", ticker: "SPY", cantidad: 20, precio: 706.62 },
+  { fecha: "2026-11-10T15:12:00Z", lado: "COMPRA", ticker: "NVDA", cantidad: 60, precio: 152.88 },
+  { fecha: "2026-11-11T13:45:00Z", lado: "COMPRA", ticker: "SCCO", cantidad: 40, precio: 179.51 }
+];
+
+function getOrders() {
+  const s = store("eia_orders");
+  if (s === null) { store("eia_orders", SEED_ORDERS); return SEED_ORDERS; }
+  return s;
+}
+
+function render() {
+  const side = $("#ord-side").value;
+  const list = getOrders().filter(o => !side || o.lado === side);
+  if (!list.length) {
+    $("#ord-tb").innerHTML = `<tr><td colspan="7" class="l mut">No hay órdenes simuladas registradas para este filtro. Puede crear una en <a href="trading.html">Trading simulado</a>.</td></tr>`;
+    return;
+  }
+  $("#ord-tb").innerHTML = list.slice().reverse().map(o => `<tr data-ticker="${o.ticker}" tabindex="0">
+    <td class="l">${fmt.date(o.fecha)}</td>
+    <td><span class="tag sim">SIMULADA</span></td>
+    <td class="${o.lado === 'COMPRA' ? 'up' : 'dn'}"><strong>${o.lado}</strong></td>
+    <td><a href="activo.html?t=${encodeURIComponent(o.ticker)}"><strong>${o.ticker}</strong></a></td>
+    <td>${o.cantidad}</td>
+    <td>${fmt.usd(o.precio)}</td>
+    <td><strong>${fmt.usd(o.cantidad * o.precio)}</strong></td>
+  </tr>`).join("");
+}
+
+window.init = async () => {
+  const f = EIA.getParams().get("lado") || "";
+  if (["COMPRA", "VENTA"].includes(f)) $("#ord-side").value = f;
+  $("#ord-side").onchange = () => {
+    EIA.replaceParam({ lado: $("#ord-side").value || null }, $("#ord-side").value);
+    render();
+  };
+  $("#btn-clear-ord").onclick = () => {
+    const prev = getOrders();
+    if (!prev.length) return;
+    store("eia_orders", []);
+    render();
+    EIA.notify("Historial de órdenes vaciado.", () => { store("eia_orders", prev); render(); });
+  };
+  window.addEventListener("popstate", () => {
+    $("#ord-side").value = EIA.getParams().get("lado") || "";
+    render();
+    EIA.focusHeading();
+  });
+  window.onLocaleChange = render;
+  window.onTZChange = render;
+  render();
+};
+</script>
+</body>
+</html>

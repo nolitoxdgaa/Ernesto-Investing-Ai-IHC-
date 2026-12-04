@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Regresión de precios a 30 sesiones · Ernesto Investing AI</title>
+  <title>Regresión a 30 sesiones · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="js/vendor/echarts.min.js"></script>
 </head>
 <body data-page="regresion">
-<main>
-  <h1>Regresión de precios a 30 sesiones</h1>
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <h1 tabindex="-1" data-i18n="regresion_title">Regresión a 30 sesiones</h1>
   <p class="aviso top" role="note"><strong>Datos sintéticos · pronóstico simulado, no es asesoría de inversión</strong> (proyección de 30 sesiones bursátiles con 18 modelos independientes).</p>
 
   <p class="lead">Visualice la historia reciente y la trayectoria futura esperada calculada mediante 18 modelos de regresión (11 ML y 7 DL). La línea destacada representa la mediana del ensamble y las áreas sombreadas reflejan la incertidumbre estadística intrínseca.</p>
@@ -71,8 +76,6 @@
   <div class="tw" tabindex="0" role="region" aria-label="Tabla de métricas de regresores">
     <table id="mt"></table>
   </div>
-
-  <script src="js/common.js?v=s13_3"></script>
   <script src="js/regresion.js"></script>
 </main>
 </body>

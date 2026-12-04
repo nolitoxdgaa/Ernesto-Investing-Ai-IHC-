@@ -36,21 +36,33 @@
     R = await loadJSON("06_regresores_precio_30d.json");
     H = await loadJSON("02_precios_sinteticos_504d.json");
 
-    // Revisar parámetro URL si viene desde Clasificación
-    const params = new URLSearchParams(window.location.search);
-    const queryTicker = params.get("ticker");
     const tickers = Object.keys(R.predicciones);
-    if (queryTicker && tickers.includes(queryTicker)) {
-      currentTicker = queryTicker;
-    } else {
-      currentTicker = tickers[0] || "SPY";
+    function syncRegUrl(focusH1) {
+      const params = EIA.getParams();
+      const qT = params.get("t") || params.get("ticker");
+      const qF = params.get("fam") || "ALL";
+      if (qT && !tickers.includes(qT)) {
+        EIA.showInvalidRoute(qT);
+        currentTicker = "SPY";
+      } else {
+        EIA.clearInvalidRoute();
+        currentTicker = qT || "SPY";
+      }
+      if ($("#sel")) $("#sel").value = currentTicker;
+      document.querySelectorAll("input[name=fam]").forEach(r => { r.checked = r.value === qF; });
+      if (!qT || tickers.includes(qT)) EIA.updateTitleAndCrumbs(currentTicker);
+      if (focusH1) EIA.focusHeading();
     }
+    syncRegUrl(false);
+    window.addEventListener("popstate", () => { syncRegUrl(true); applyFamilyFilter(); updateModelCheckboxes(); renderAll(); });
 
     // Inicializar selector de activo
     const selEl = $("#sel");
     selEl.innerHTML = tickers.map(t => `<option value="${t}" ${t === currentTicker ? "selected" : ""}>${t}</option>`).join("");
     selEl.addEventListener("change", e => {
+      EIA.clearInvalidRoute();
       currentTicker = e.target.value;
+      EIA.pushParam({ t: currentTicker, ticker: null }, currentTicker);
       updateModelCheckboxes();
       renderAll();
     });
@@ -58,6 +70,7 @@
     // Filtros de familia (Radio)
     document.querySelectorAll("input[name=fam]").forEach(r => {
       r.addEventListener("change", () => {
+        EIA.replaceParam({ fam: r.value === "ALL" ? null : r.value }, currentTicker);
         applyFamilyFilter();
         renderAll();
       });
@@ -373,7 +386,7 @@
     $("#res").innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:start;gap:.5rem">
         <div>
-          <h2 style="margin:0 0 .2rem">${currentTicker} · Proyección a 30 días</h2>
+          <h2 style="margin:0 0 .2rem">${currentTicker} · Regresión a 30 sesiones</h2>
           <p class="mut" style="margin:0;font-size:.88rem">Basado en ${activeModels.length} modelos seleccionados</p>
         </div>
         <a href="optimizador.html" class="btn-nav" title="Ver posición en el Optimizador">

@@ -1,63 +1,50 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-PE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Acerca de · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="acercade">
-<main>
-  <h1 data-i18n="acercade_title">Acerca de Ernesto Investing AI</h1>
-  <p class="lead" data-i18n="acercade_desc">Información del proyecto, arquitectura técnica, equipo y declaración ética.</p>
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <h1 tabindex="-1" data-i18n="acercade_title">Acerca de</h1>
+  <p class="lead" data-i18n="acercade_desc">Arquitectura, modelo conceptual, créditos de línea base y declaración de integridad académica (Semana 14).</p>
 
-  <div class="card" style="margin-bottom:1.5rem">
-    <h2 style="margin-top:0">Información Académica e Institucional</h2>
-    <p><strong>Curso:</strong> Interacción Hombre-Computador (IHC · Código 202W0606)</p>
-    <p><strong>Semestre:</strong> 2026-II · Unidad IV (Internacionalización, Accesibilidad y Evaluación)</p>
-    <p><strong>Docente:</strong> Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA (GWU)</p>
-    <p><strong>Resultado de Aprendizaje:</strong> RA4 (CT10.2, CT13.2) — Propone mejoras en el diseño de interfaces hombre-computador considerando localización, internacionalización, metáforas y modelos conceptuales.</p>
-    <p class="tag" style="background:var(--hl)" data-i18n="version_info">Versión 2.0 Internacionalizada (Semana 13 · IHC 2026-II)</p>
+  <div class="grid" style="margin-bottom:1.2rem">
+    <section class="card">
+      <h2 style="margin-top:0">Identificación Académica y Punto de Partida</h2>
+      <p><strong>Curso:</strong> Interacción Hombre-Computador (IHC · 202W0606) · Semestre 2026-II · FISI-UNMSM</p>
+      <p><strong>Docente:</strong> Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA (GWU)</p>
+      <p><strong>Línea base propia:</strong> evolución directa de nuestro repositorio de equipo desde el commit de partida etiquetado <code>w14-antes</code> (<code>d8bd772</code>).</p>
+      <p class="tag sim" data-i18n="version_info">Versión 3.0 Web-First &amp; Modelo Conceptual (Semana 14 · IHC 2026-II)</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Modelo Conceptual y Arquitectura Web</h2>
+      <ul style="font-size:.9rem;padding-inline-start:1.2rem">
+        <li><strong>Objetos del dominio:</strong> Activo, Lista de seguimiento, Alerta, Predicción (30 sesiones), Recomendación derivada, Orden simulada, Portafolio y Preferencias.</li>
+        <li><strong>Web que se comporta como web:</strong> URLs con parámetros por vista/activo/filtro, soporte de <em>Atrás/Adelante</em>, migas de ubicación, títulos únicos y manejo de rutas inválidas.</li>
+        <li><strong>Estabilidad visual y PWA:</strong> cabecera y contenedores con altura reservada (CLS ≤ 0,10), ECharts local y <em>service worker</em> con aviso explícito de corte offline (<code>2026-11-11</code>).</li>
+      </ul>
+    </section>
   </div>
 
-  <div class="grid" style="margin-bottom:1.5rem">
-    <div class="card">
-      <h2 style="margin-top:0">Arquitectura en 3 Zonas de i18n</h2>
-      <ul>
-        <li><strong>Zona 1 (Núcleo independiente):</strong> Lógica de pronóstico, matrices de covarianza, optimizador Markowitz y backtesting sin textos visibles fijos.</li>
-        <li><strong>Zona 2 (Recursos externalizados):</strong> Diccionarios JSON por locale BCP 47 (<code>es-PE</code>, <code>en-US</code>, <code>ar-EG</code>, <code>ja-JP</code>, <code>qu-PE</code>) y formateadores con API <code>Intl</code>.</li>
-        <li><strong>Zona 3 (Adaptación cultural):</strong> Selector de idioma por endónimos, dirección RTL automática, CSS lógico, selector de zonas horarias y pseudolocalización.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2 style="margin-top:0">Stack Tecnológico</h2>
-      <ul>
-        <li><strong>Frontend:</strong> HTML5 semántico, CSS3 lógico, Vanilla JavaScript modular.</li>
-        <li><strong>Visualización:</strong> Apache ECharts 5.5.1 + Micro-gráficos Sparkline SVG nativos.</li>
-        <li><strong>Internacionalización:</strong> API estándar ECMAScript <code>Intl</code> (NumberFormat, DateTimeFormat, PluralRules, Collator).</li>
-        <li><strong>Almacenamiento:</strong> 13 fuentes de datos JSON estáticos + <code>localStorage</code> para estado de sesión.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:1.5rem;border-inline-start:4px solid var(--ac)">
-    <h2 style="margin-top:0" data-i18n="ethics_title">Declaración de Veracidad y Ética (G.10 / L.12)</h2>
-    <p data-i18n="ethics_decl">Todos los precios, pronósticos y rentabilidades son estrictamente sintéticos con fines pedagógicos. No constituye asesoría financiera.</p>
-    <ul>
-      <li>Los precios y portafolios son <strong>sintéticos</strong>; solo volatilidad, beta y correlación se anclan a datos históricos reales.</li>
-      <li>Las cantidades y divisas se conservan sin conversión ficticia al alternar de idioma.</li>
-      <li>Las traducciones al árabe, japonés y quechua son borradores preliminares que requieren revisión de hablantes nativos competentes.</li>
-      <li>Se declara el uso de Inteligencia Artificial como asistente técnico, con verificación manual de código y trazabilidad íntegra.</li>
+  <section class="card" style="margin-bottom:1.2rem;border-inline-start:4px solid var(--ac)">
+    <h2 style="margin-top:0" data-i18n="ethics_title">Declaración de Veracidad, Créditos e IA (G.10)</h2>
+    <p data-i18n="ethics_decl">Todos los precios, pronósticos y carteras son sintéticos (anclados al cierre 2026-11-11). No constituye asesoría de inversión.</p>
+    <ul style="font-size:.9rem;padding-inline-start:1.2rem">
+      <li><strong>Material base y datos sintéticos:</strong> © 2026 Prof. Ernesto D. Cancho-Rodríguez (FISI-UNMSM), distribuido bajo licencia <a href="LICENSE">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.</li>
+      <li><strong>Referencia de alcance y contraste (G.3):</strong> se consultó como referencia documental el proyecto del Equipo A (<code>JosMart04/EquipoA_ErnestoInvestingAI</code>, commit <code>5619db6</code>, CC BY 4.0) para contrastar amplitud funcional de vistas, desarrollando una implementación propia sobre nuestra arquitectura.</li>
+      <li><strong>Naturaleza de los datos:</strong> solo el precio ancla (<code>2026-11-11</code>), volatilidad anual, beta y correlaciones provienen de series históricas; las 504 sesiones, probabilidades, proyecciones a 30 sesiones, frentes Markowitz/NSGA y carteras son <strong>sintéticos</strong>.</li>
+      <li><strong>Uso de IA declarado:</strong> se empleó asistencia de IA generativa bajo metodología de prompts ESLBHP (Semana 14) para refactorización de enrutamiento URL, optimización CLS, aceleradores accesibles y pruebas automatizadas en Playwright; todo el código fue ejecutado y verificado.</li>
     </ul>
-  </div>
-
-  <div class="card">
-    <h2 style="margin-top:0" data-i18n="team_title">Equipo de desarrollo</h2>
-    <p>Proyecto desarrollado por los estudiantes del Grupo de IHC, Semestre 2026-2.</p>
-    <p class="mut">Licencia de contenido educativo Creative Commons Attribution 4.0 International (CC BY 4.0).</p>
-  </div>
+  </section>
 </main>
-<script src="js/common.js?v=s13_3"></script>
 </body>
 </html>

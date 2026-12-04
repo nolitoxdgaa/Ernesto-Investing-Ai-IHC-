@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Recomendaciones · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="recomendaciones">
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <h1 tabindex="-1" data-i18n="recomendaciones_title">Recomendaciones</h1>
+  <div id="storage-note-box" class="storage-note"><span>🔒 Almacenamiento local: su Lista de seguimiento, alertas, órdenes simuladas y preferencias se guardan únicamente en este navegador (localStorage); otro dispositivo o perfil empieza limpio.</span><a class="btn sm" href="configuracion.html">Gestionar datos locales</a></div>
+
+  <div class="aviso top" role="note">
+    <strong>Regla derivada declarada (no es salida mágica ni asesoría de inversión):</strong>
+    Cada recomendación cruza dos fuentes sintéticas a <strong>30 sesiones</strong>: (1) el consenso binario de 18 clasificadores (<code>SUBE</code> / <code>BAJA</code>) y (2) el signo del retorno mediano proyectado por 18 regresores.
+    Si ambas coinciden al alza → <strong>▲ Señales a favor</strong>; si ambas bajan → <strong>▼ Señales en contra</strong>; si discrepan → <strong>⚠ Señales en conflicto</strong> (visible para evitar falsa certeza).
+  </div>
+
+  <div class="grid" id="rec-kpis" style="min-height:6.5rem;margin-bottom:1rem">
+    <div class="card kpi"><div class="mut">Señales a favor</div><div class="v">…</div></div>
+    <div class="card kpi"><div class="mut">Señales en conflicto</div><div class="v">…</div></div>
+    <div class="card kpi"><div class="mut">Señales en contra</div><div class="v">…</div></div>
+    <div class="card kpi"><div class="mut">Decisiones registradas</div><div class="v">…</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem">
+    <div class="row" style="align-items:end;justify-content:space-between">
+      <div>
+        <span style="font-weight:600;font-size:.9rem;display:block;margin-bottom:.2rem">Filtrar por estado de señales:</span>
+        <div class="seg" role="radiogroup" aria-label="Filtro por estado de recomendación">
+          <label><input type="radio" name="est" value="todos" checked><span>Todos (26)</span></label>
+          <label><input type="radio" name="est" value="favor"><span>▲ A favor</span></label>
+          <label><input type="radio" name="est" value="conflicto"><span>⚠ En conflicto</span></label>
+          <label><input type="radio" name="est" value="contra"><span>▼ En contra</span></label>
+        </div>
+      </div>
+      <div>
+        <label for="rec-grp">Grupo:</label>
+        <select id="rec-grp"><option value="">Todos los grupos</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Activo</th>
+          <th scope="col" class="l">Estado derivado y razón explícita</th>
+          <th scope="col">Clasificación (18 mod.)</th>
+          <th scope="col">Regresión (30 sesiones)</th>
+          <th scope="col">Su decisión local</th>
+          <th scope="col">Operación</th>
+        </tr>
+      </thead>
+      <tbody id="rec-tb"></tbody>
+    </table>
+  </div>
+</main>
+<script src="js/recomendaciones.js?v=w14"></script>
+</body>
+</html>

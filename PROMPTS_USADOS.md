@@ -226,3 +226,124 @@ Es un sistema con datos sintéticos y predicciones simuladas.
   <verification>El equipo reproduce cada fila en el navegador; las que no se reproducen se descartan y se declara en el informe.</verification>  
 </prompt>
 ```
+
+
+---
+
+# 🧭 Semana 14 · Modelos Conceptuales, Comportamiento Web, CLS y Ajuste Final (ESLBHP)
+
+> **Declaración de Uso de IA (Regla G.10 #5):** En la Semana 14 se empleó asistencia de IA generativa guiada por los prompts oficiales **ESLBHP P01, P03, P04, P05, P06 y P07** del curso para auditar y unificar el modelo conceptual, implementar el enrutamiento con `History API`, eliminar saltos visuales (CLS), añadir aceleradores accesibles (`Ctrl+K`, `Ctrl+Z`, menú contextual, arrastrar y soltar con botón alternativo), configurar la PWA offline y ejecutar mediciones automatizadas en Playwright (`PRUEBA_TECNICA_BOT`). Todo el código y cada medición fueron ejecutados y verificados localmente sobre nuestro repositorio partiendo del commit `d8bd772` (`w14-antes`). No se inventaron participantes humanos, citas ni métricas de campo.
+
+### Prompt P01 (W14) — Extraer el modelo conceptual de Investing AI
+```xml
+<prompt id="P01" nombre="Extraer el modelo conceptual de una pantalla de Investing AI">
+  <role>Eres analista de diseño de interacción que solo afirma lo que se ve en el código o la captura entregada.</role>
+  <context>Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 14: modelos conceptuales y diferencias de diseño entre interfaces de escritorio y web, con móvil y PWA como contraste. Caso común: «Sistema Web Integrado Investing AI».</context>
+  <task>
+1. Recibirás el HTML y capturas reales de las pantallas del sistema (commit w14-antes: d8bd772).
+2. Extrae: objetos, atributos visibles, operaciones disponibles, relaciones y términos usados para cada concepto.
+3. Para cada elemento cita la evidencia literal (texto, selector o captura).
+4. Lista aparte lo que el diseño parece suponer pero la interfaz no muestra (p. ej. alcance local de localStorage, regla entre predicción y recomendación).
+  </task>
+  <constraints>
+- No completes el modelo con lo que «debería» tener un sistema bursátil.
+- Marca «No verificable» cuando falte evidencia.
+  </constraints>
+  <output>Tabla Objeto | Atributos | Operaciones | Relaciones | Evidencia, y un bloque PlantUML de clases con cuerpos blancos.</output>
+  <verification>Abra la interfaz y compruebe cada fila; borre las que no pueda reproducir.</verification>
+</prompt>
+```
+
+### Prompt P03 (W14) — Adaptar interacciones de escritorio a web sin cambiar el modelo conceptual
+```xml
+<prompt id="P03" nombre="Adaptar una interacción de escritorio a web sin cambiar el modelo conceptual">
+  <role>Eres arquitecto de front-end y diseñador de interacción.</role>
+  <context>Sistema Web Integrado Investing AI (HTML5/CSS3/JS sin frameworks, datos sintéticos).</context>
+  <task>
+1. Para cada patrón de escritorio (menú contextual, arrastrar y soltar, atajo, cuadro modal/paleta Ctrl+K, Ctrl+Z) propón su equivalente web, móvil y PWA.
+2. Indica qué se gana, qué se pierde y cómo se mantiene la misma operación del dominio.
+3. Todo arrastre debe tener alternativa sin arrastre (WCAG 2.2, criterio 2.5.7).
+  </task>
+  <constraints>
+- No elimines teclado ni foco visible.
+- No secuestres atajos del navegador (Ctrl+T, Ctrl+W, Ctrl+L).
+  </constraints>
+  <output>Tabla de equivalencias y fragmentos HTML/JS ejecutables integrados en js/common.js y watchlist.html.</output>
+  <verification>Pruebe cada fragmento con teclado, con puntero y a 375 px.</verification>
+</prompt>
+```
+
+### Prompt P04 (W14) — Hacer que la URL represente el estado de Investing AI
+```xml
+<prompt id="P04" nombre="Hacer que la URL represente el estado de Investing AI">
+  <role>Eres desarrollador web experto en la History API y en enrutamiento sin framework.</role>
+  <context>Sistema Web Integrado Investing AI desplegado en GitHub Pages.</context>
+  <task>
+1. Sobre el código real de los módulos, define el mapa de rutas (activo ?t=, grupo ?g=, familia ?fam=, activos comparados ?activos=, riesgo ?nivel=, estado ?estado=, lado ?lado=).
+2. Usa pushState al cambiar de recurso y replaceState al refinar la vista; restaura con popstate.
+3. Cambia document.title, actualiza migas, mueve el foco al encabezado h1 y maneja rutas inválidas (?t=ZZZZ y 404.html) con una salida clara.
+  </task>
+  <constraints>
+- Compatible con GitHub Pages (parámetros de consulta sin servidor dinámico).
+- No pongas datos personales ni secretos en la URL.
+  </constraints>
+  <output>Código completo en js/common.js y módulos, más 8 casos de prueba automatizados en Playwright.</output>
+  <verification>Ejecute los 8 casos en navegador real (Atrás, Adelante, recarga, marcador, enlace compartido, ruta inválida) y registre CSV.</verification>
+</prompt>
+```
+
+### Prompt P05 (W14) — Diagnosticar y corregir CLS y LCP de Investing AI
+```xml
+<prompt id="P05" nombre="Diagnosticar CLS y LCP de una página de Investing AI">
+  <role>Eres ingeniero de rendimiento web que distingue medición de laboratorio y datos de campo.</role>
+  <context>Mediciones de laboratorio con PerformanceObserver en Chromium/Edge headless sobre las páginas de Investing AI a 1366, 768 y 375 px (3 repeticiones, mediana).</context>
+  <task>
+1. Analiza medicion_antes_vitals.csv y el HTML de las páginas con mayor CLS.
+2. Identifica la causa exacta de cada desplazamiento (inyección tardía de header.top, migas, storage-note-box, chips dinámicos y carga remota de ECharts).
+3. Aplica reserva de altura CSS, hidratación sincrónica temprana antes de <main> y copia local de ECharts; vuelve a medir en las mismas condiciones.
+  </task>
+  <constraints>
+- Umbrales de referencia: LCP bueno ≤ 2,5 s; CLS bueno ≤ 0,10, pobre > 0,25.
+- Declarar explícitamente que son mediciones de laboratorio, no de campo, y no estimar INP sin interacción humana.
+  </constraints>
+  <output>Tabla causa | evidencia | cambio | verificación y CSV comparativo antes/después.</output>
+  <verification>Mida antes y después en el mismo equipo, 3 repeticiones por ancho, mediana ≤ 0,10 en las peores páginas.</verification>
+</prompt>
+```
+
+### Prompt P06 (W14) — Revisar arquitectura de información, navegación y glosario único
+```xml
+<prompt id="P06" nombre="Revisar arquitectura de información y navegación de Investing AI">
+  <role>Eres especialista en arquitectura de información.</role>
+  <context>Evolución de 13 enlaces planos a 17 pantallas organizadas por dominio en Investing AI, en 5 idiomas (es-PE, en-US, ar-EG, ja-JP, qu-PE).</context>
+  <task>
+1. Audita rótulos de menú, h1, migas, ayuda y archivos locales/*.json.
+2. Unifica el caso crítico «Regresión 30 días» vs. «Regresión a 30 sesiones» hacia «Regresión a 30 sesiones» (sesiones bursátiles hábiles) en todo el sistema.
+3. Agrupa las 17 pantallas en 6 menús desplegables accesibles (Mercado, Vigilancia, Modelos y señales, Cartera, Operación, Cuenta).
+  </task>
+  <constraints>
+- No proponer cambios sin señalar la inconsistencia observada en el código base.
+  </constraints>
+  <output>Navegación agrupada, migas coherentes y glosario maestro de un rótulo por concepto.</output>
+  <verification>Inspección automatizada de los 17 HTML y 5 JSON de idioma comprobando cero apariciones residuales de «Regresión 30 días».</verification>
+</prompt>
+```
+
+### Prompt P07 (W14) — Ajuste final de la propuesta y guion de sustentación
+```xml
+<prompt id="P07" nombre="Ajuste final de la propuesta del proyecto antes de la sustentación">
+  <role>Eres revisor exigente de proyectos de IHC.</role>
+  <context>Cierre de la Semana 14 del proyecto grupal Ernesto Investing AI rumbo a la sustentación final.</context>
+  <task>
+1. Revisa el sitio completo frente a G.4, G.5.1–G.5.5, G.6 (i18n W13 + WCAG W12) y G.10 (integridad).
+2. Prioriza hallazgos residuales o mejoras futuras en matriz 2×2 (severidad × esfuerzo).
+3. Elabora la checklist de ajuste final con evidencia verificable, el guion del video de 3 minutos y la estructura de sustentación de 10 minutos.
+  </task>
+  <constraints>
+- Cada ítem de la checklist con evidencia reproducible (archivo, ruta o CSV).
+- No redactar resultados de pruebas con personas que el equipo no realizó («sin evidencia» declarada).
+  </constraints>
+  <output>Checklist llenada, matriz 2×2 y guiones de video (3 min) y sustentación (10 min).</output>
+  <verification>Comprobar cada URL, atajo y captura en el sitio publicado.</verification>
+</prompt>
+```

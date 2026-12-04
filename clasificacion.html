@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Clasificación binaria de tendencia · Ernesto Investing AI</title>
+  <title>Clasificación binaria · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="js/vendor/echarts.min.js"></script>
 </head>
 <body data-page="clasificacion">
-<main>
-  <h1>Clasificación binaria de tendencia</h1>
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <h1 tabindex="-1" data-i18n="clasificacion_title">Clasificación binaria</h1>
   <p class="aviso top" role="note"><strong>Datos sintéticos · clasificación simulada</strong> (señales binarias estrictas a 30 sesiones: solo SUBE o BAJA, no existe clase neutral ni asesoría financiera).</p>
   
   <p class="lead">Cada celda evalúa la proyección de tendencia: <strong>SUBE</strong> si el precio esperado a 30 sesiones supera el precio actual (\(P_{t+30} > P_t\)), o <strong>BAJA</strong> en caso contrario. 18 modelos en total (11 Machine Learning y 7 Deep Learning).</p>
@@ -58,8 +63,6 @@
   <div class="tw" tabindex="0" role="region" aria-label="Tabla de métricas de modelos de clasificación">
     <table id="mt"></table>
   </div>
-
-  <script src="js/common.js?v=s13_3"></script>
   <script src="js/clasificacion.js"></script>
 </main>
 </body>

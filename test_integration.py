@@ -14,8 +14,12 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 PAGES = [
     ("index.html", "dashboard"),
+    ("activo.html", "activo"),
+    ("comparador.html", "comparador"),
     ("watchlist.html", "watchlist"),
+    ("recomendaciones.html", "recomendaciones"),
     ("trading.html", "trading"),
+    ("ordenes.html", "ordenes"),
     ("leaderboard.html", "leaderboard"),
     ("clasificacion.html", "clasificacion"),
     ("regresion.html", "regresion"),
@@ -125,7 +129,7 @@ def test_playwright():
 
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+            browser = p.chromium.launch(channel="msedge", headless=True)
             for vp in viewports:
                 print(f"\nProbando resolución: {vp['name']}...")
                 page = browser.new_page(viewport={"width": vp["width"], "height": vp["height"]})

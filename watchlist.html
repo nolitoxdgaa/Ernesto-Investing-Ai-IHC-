@@ -1,20 +1,262 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Watchlist y alertas · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"></head>
-<body data-page="watchlist"><main>
-<h1 data-i18n="watchlist_title">Watchlist y alertas</h1>
-<div class="row"><div><label for="add" data-i18n="add_asset">Agregar activo</label><select id="add"></select></div><button id="bt" class="primary" type="button" data-i18n="btn_add">Agregar</button></div>
-<div class="tw" style="margin-top:1rem"><table><thead><tr><th scope="col" data-i18n="col_ticker">Ticker</th><th scope="col" data-i18n="col_last">Último</th><th scope="col">1 d</th><th scope="col" class="l">60 d</th><th scope="col" data-i18n="signal">Alerta</th><th scope="col" data-i18n="remove">Quitar</th></tr></thead><tbody id="tb"></tbody></table></div>
-<h2 data-i18n="configured_alerts">Alertas configuradas</h2><ul id="al"></ul>
-<script src="js/common.js?v=s13_3_3"></script>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lista de seguimiento · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="watchlist">
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <h1 tabindex="-1" data-i18n="watchlist_title">Lista de seguimiento</h1>
+  <div id="storage-note-box" class="storage-note"><span>🔒 Almacenamiento local: su Lista de seguimiento, alertas, órdenes simuladas y preferencias se guardan únicamente en este navegador (localStorage); otro dispositivo o perfil empieza limpio.</span><a class="btn sm" href="configuracion.html">Gestionar datos locales</a></div>
+
+  <div class="card" style="margin-bottom:1rem">
+    <div class="row" style="justify-content:space-between;align-items:end">
+      <div class="row" style="gap:.5rem">
+        <div>
+          <label for="add" data-i18n="add_asset">Agregar activo a Lista de seguimiento</label>
+          <select id="add"></select>
+        </div>
+        <button id="bt" class="primary" type="button" data-i18n="btn_add">Seguir activo</button>
+      </div>
+      <div style="font-size:.85rem" class="mut">
+        Arrastre cualquier ficha rápida a la zona punteada o use el botón <strong>Seguir activo</strong> (alternativa accesible WCAG 2.5.7):
+        <div id="quick-drag" class="row" style="gap:.3rem;margin-top:.3rem"></div>
+      </div>
+    </div>
+    <div id="dropzone" class="dropzone" role="region" aria-label="Zona para soltar activos y añadirlos a la Lista de seguimiento">
+      📥 Suelte aquí un activo arrastrado para añadirlo a su Lista de seguimiento (o use el selector superior).
+    </div>
+  </div>
+
+  <div class="tw" style="margin-bottom:1.2rem">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" data-i18n="col_ticker">Ticker</th>
+          <th scope="col" data-i18n="col_last">Último (USD)</th>
+          <th scope="col">1 d</th>
+          <th scope="col" class="l">60 sesiones</th>
+          <th scope="col" data-i18n="signal">Estado de alertas</th>
+          <th scope="col" data-i18n="remove">Quitar</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+
+  <div class="two" style="min-height:auto">
+    <section class="card">
+      <h2 style="margin-top:0" data-i18n="configured_alerts">Alertas de precio y variación</h2>
+      <div id="al-list" aria-live="polite"></div>
+    </section>
+
+    <aside class="card">
+      <h2 style="margin-top:0" id="al-form-title">Crear o editar alerta</h2>
+      <form id="al-form" novalidate>
+        <input type="hidden" id="al-edit-idx" value="-1">
+        <label for="al-tk">Activo vigilado</label>
+        <select id="al-tk"></select>
+        <label for="al-tipo">Condición</label>
+        <select id="al-tipo">
+          <option value="precio_sobre">Precio mayor o igual a (USD)</option>
+          <option value="precio_bajo">Precio menor o igual a (USD)</option>
+          <option value="var_1d_mayor_a_pct">Variación 1d mayor a (%)</option>
+          <option value="var_1d_menor_a_pct">Variación 1d menor a (%)</option>
+        </select>
+        <label for="al-umb">Umbral numérico</label>
+        <input id="al-umb" type="number" step="0.01" required aria-describedby="al-err">
+        <p id="al-err" class="err" role="alert" style="margin:.3rem 0"></p>
+        <div class="row" style="gap:.4rem;margin-top:.6rem">
+          <button type="submit" class="primary" id="al-submit">Guardar alerta</button>
+          <button type="button" id="al-cancel" hidden>Cancelar edición</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+</main>
 <script>
-let D,W,A,P;
-window.init=async()=>{ D=await loadJSON("10_dashboard_mercado.json"); const w=await loadJSON("11_watchlist_alertas_portafolio_demo.json"); P=await loadJSON("02_precios_sinteticos_504d.json");
- W=store("eia_watch")||w.watchlist_inicial; A=w.alertas; $("#add").innerHTML=D.map(d=>`<option>${d.ticker}</option>`).join(""); $("#bt").onclick=()=>{const t=$("#add").value; if(!W.includes(t)){W.push(t);store("eia_watch",W);render()}}; render(); };
-function spark(t){ const s=P.cierres[t].slice(-60), mn=Math.min(...s), mx=Math.max(...s); const pts=s.map((v,i)=>`${(i*3).toFixed(1)},${(28-28*(v-mn)/(mx-mn||1)).toFixed(1)}`).join(" "); return `<svg width="180" height="30" viewBox="0 0 180 30" role="img" aria-label="Últimas 60 sesiones de ${t}"><polyline fill="none" stroke="currentColor" stroke-width="1.6" points="${pts}"/></svg>`; }
-function alertTxt(t,d){ const a=A.filter(x=>x.ticker===t&&x.activa); if(!a.length) return "—"; return a.map(x=>{ let ok=false; if(x.tipo==="precio_sobre")ok=d.ultimo>=x.umbral; if(x.tipo==="precio_bajo")ok=d.ultimo<=x.umbral; if(x.tipo==="var_1d_menor_a_pct")ok=d.var_1d_pct<=x.umbral; if(x.tipo==="var_1d_mayor_a_pct")ok=d.var_1d_pct>=x.umbral; return `<span class="tag">${x.tipo} ${x.umbral}${ok?" · DISPARADA":""}</span>`}).join(" "); }
-function render(){ $("#tb").innerHTML=W.map(t=>{const d=D.find(x=>x.ticker===t);return `<tr><th scope="row">${t}</th><td>${fmt.n(d.ultimo)}</td><td class="${fmt.cls(d.var_1d_pct)}">${fmt.pct(d.var_1d_pct)}</td><td class="l">${spark(t)}</td><td>${alertTxt(t,d)}</td><td><button type="button" data-q="${t}" aria-label="Quitar ${t}">✕</button></td></tr>`}).join("");
- document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{W=W.filter(x=>x!==b.dataset.q);store("eia_watch",W);render()});
- $("#al").innerHTML=A.map(a=>`<li>${a.ticker}: ${a.tipo} ${a.umbral} ${a.activa?"(activa)":"(inactiva)"}</li>`).join(""); }
-window.onLocaleChange=()=>render();
-</script></main></body></html>
+let D, W, A, P;
+
+function spark(t) {
+  const s = P.cierres[t].slice(-60), mn = Math.min(...s), mx = Math.max(...s);
+  const pts = s.map((v, i) => `${(i * 3).toFixed(1)},${(28 - 28 * (v - mn) / (mx - mn || 1)).toFixed(1)}`).join(" ");
+  return `<svg width="180" height="30" viewBox="0 0 180 30" role="img" aria-label="Últimas 60 sesiones de ${t}"><polyline fill="none" stroke="currentColor" stroke-width="1.6" points="${pts}"/></svg>`;
+}
+
+function evalAlert(a, d) {
+  if (!a.activa) return false;
+  if (a.tipo === "precio_sobre") return d.ultimo >= a.umbral;
+  if (a.tipo === "precio_bajo") return d.ultimo <= a.umbral;
+  if (a.tipo === "var_1d_menor_a_pct") return d.var_1d_pct <= a.umbral;
+  if (a.tipo === "var_1d_mayor_a_pct") return d.var_1d_pct >= a.umbral;
+  return false;
+}
+
+function addWatch(tk) {
+  if (W.includes(tk)) { EIA.notify(`${tk} ya está en su Lista de seguimiento.`); return; }
+  const prev = [...W];
+  W.push(tk);
+  store("eia_watch", W);
+  render();
+  EIA.notify(`✔ ${tk} añadido a Lista de seguimiento`, () => { W = prev; store("eia_watch", W); render(); });
+}
+
+function removeWatch(tk) {
+  const prev = [...W];
+  W = W.filter(x => x !== tk);
+  store("eia_watch", W);
+  render();
+  EIA.notify(`Quitado ${tk} de Lista de seguimiento`, () => { W = prev; store("eia_watch", W); render(); });
+}
+
+function render() {
+  W = store("eia_watch") || W;
+  // Chips rápidos arrastrables + clicables
+  const candidates = ["AAPL", "MSFT", "GOOGL", "TSLA", "BVN", "QQQ"].filter(x => !W.includes(x)).slice(0, 4);
+  $("#quick-drag").innerHTML = candidates.map(tk =>
+    `<button type="button" class="sm" draggable="true" data-drag="${tk}" title="Arrastre a la zona inferior o haga clic para seguir">+ ${tk}</button>`
+  ).join("") || `<span class="mut">Activos principales ya seguidos</span>`;
+
+  $$("[data-drag]").forEach(b => {
+    b.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", b.dataset.drag));
+    b.addEventListener("click", () => addWatch(b.dataset.drag));
+  });
+
+  if (!W.length) {
+    $("#tb").innerHTML = `<tr><td colspan="6" class="l mut">Su Lista de seguimiento está vacía. Use el selector superior para añadir un activo.</td></tr>`;
+  } else {
+    $("#tb").innerHTML = W.map(tk => {
+      const d = D.find(x => x.ticker === tk);
+      const myA = A.filter(x => x.ticker === tk);
+      const alHtml = myA.length ? myA.map(x => {
+        const fired = evalAlert(x, d);
+        return `<span class="tag ${fired ? 'sim' : ''}">${x.tipo} ${x.umbral}${fired ? " · 🔔 DISPARADA" : ""}</span>`;
+      }).join(" ") : "<span class='mut'>Sin alertas</span>";
+      return `<tr data-ticker="${tk}" tabindex="0">
+        <th scope="row"><a href="activo.html?t=${encodeURIComponent(tk)}"><strong>${tk}</strong></a></th>
+        <td>${fmt.usd(d.ultimo)}</td>
+        <td class="${fmt.cls(d.var_1d_pct)}">${fmt.pct(d.var_1d_pct)}</td>
+        <td class="l">${spark(tk)}</td>
+        <td>${alHtml}</td>
+        <td><button type="button" class="sm" data-q="${tk}" aria-label="Quitar ${tk}">✕</button></td>
+      </tr>`;
+    }).join("");
+    $$("[data-q]", $("#tb")).forEach(b => b.onclick = () => removeWatch(b.dataset.q));
+  }
+
+  if (!A.length) {
+    $("#al-list").innerHTML = `<p class="mut">No tiene alertas configuradas. Cree una en el formulario adjunto.</p>`;
+  } else {
+    $("#al-list").innerHTML = `<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.45rem">` + A.map((a, idx) => {
+      const d = D.find(x => x.ticker === a.ticker);
+      const fired = d ? evalAlert(a, d) : false;
+      const ts = a.creada ? fmt.date(a.creada) : fmt.date("2026-11-11T21:00:00Z");
+      return `<li class="card" style="padding:.6rem .8rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap">
+        <div>
+          <strong><a href="activo.html?t=${a.ticker}">${a.ticker}</a></strong> · ${a.tipo} <strong>${a.umbral}</strong>
+          ${fired ? '<span class="tag sim">🔔 DISPARADA</span>' : ''}
+          <div class="mut" style="font-size:.78rem">Hora local registrada: ${ts}</div>
+        </div>
+        <div class="row" style="gap:.3rem">
+          <button type="button" class="sm" data-ed="${idx}">Editar</button>
+          <button type="button" class="sm" data-del="${idx}" aria-label="Eliminar alerta de ${a.ticker}">Eliminar</button>
+        </div>
+      </li>`;
+    }).join("") + `</ul>`;
+
+    $$("[data-ed]", $("#al-list")).forEach(b => b.onclick = () => {
+      const idx = Number(b.dataset.ed), item = A[idx];
+      $("#al-edit-idx").value = String(idx);
+      $("#al-tk").value = item.ticker;
+      $("#al-tipo").value = item.tipo;
+      $("#al-umb").value = item.umbral;
+      $("#al-form-title").textContent = `Editando alerta · ${item.ticker}`;
+      $("#al-cancel").hidden = false;
+      $("#al-umb").focus();
+    });
+
+    $$("[data-del]", $("#al-list")).forEach(b => b.onclick = () => {
+      const idx = Number(b.dataset.del);
+      const prev = JSON.parse(JSON.stringify(A));
+      const removed = A[idx];
+      A.splice(idx, 1);
+      store("eia_alerts", A);
+      render();
+      EIA.notify(`Alerta de ${removed.ticker} eliminada`, () => { A = prev; store("eia_alerts", A); render(); });
+    });
+  }
+}
+
+window.init = async () => {
+  [D, P] = await Promise.all([loadJSON("10_dashboard_mercado.json"), loadJSON("02_precios_sinteticos_504d.json")]);
+  const wDemo = await loadJSON("11_watchlist_alertas_portafolio_demo.json");
+  W = store("eia_watch") || wDemo.watchlist_inicial.slice();
+  A = store("eia_alerts") || wDemo.alertas.map(x => Object.assign({ creada: "2026-11-11T21:00:00Z" }, x));
+
+  const opts = D.map(d => `<option value="${d.ticker}">${d.ticker} — ${d.nombre} (${fmt.usd(d.ultimo)})</option>`).join("");
+  $("#add").innerHTML = opts;
+  $("#al-tk").innerHTML = opts;
+
+  const nuevoParam = EIA.getParams().get("nuevo");
+  if (nuevoParam && D.some(x => x.ticker === nuevoParam)) {
+    $("#al-tk").value = nuevoParam;
+    EIA.updateTitleAndCrumbs(`Alerta ${nuevoParam}`);
+  }
+
+  $("#bt").onclick = () => addWatch($("#add").value);
+
+  const dz = $("#dropzone");
+  dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("over"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("over"));
+  dz.addEventListener("drop", e => {
+    e.preventDefault();
+    dz.classList.remove("over");
+    const tk = (e.dataTransfer.getData("text/plain") || "").trim().toUpperCase();
+    if (D.some(x => x.ticker === tk)) addWatch(tk);
+  });
+
+  $("#al-cancel").onclick = () => {
+    $("#al-edit-idx").value = "-1";
+    $("#al-form-title").textContent = "Crear o editar alerta";
+    $("#al-cancel").hidden = true;
+    $("#al-err").textContent = "";
+    $("#al-form").reset();
+  };
+
+  $("#al-form").onsubmit = e => {
+    e.preventDefault();
+    const tk = $("#al-tk").value, tipo = $("#al-tipo").value, umb = parseFloat($("#al-umb").value);
+    const d = D.find(x => x.ticker === tk);
+    if (Number.isNaN(umb)) { $("#al-err").textContent = "Ingrese un valor numérico válido para el umbral."; $("#al-umb").focus(); return; }
+    if ((tipo === "precio_sobre" || tipo === "precio_bajo") && umb <= 0) {
+      $("#al-err").textContent = `El umbral de precio debe ser mayor que 0 USD (último precio de ${tk}: ${fmt.usd(d.ultimo)}).`;
+      $("#al-umb").focus();
+      return;
+    }
+    $("#al-err").textContent = "";
+    const prev = JSON.parse(JSON.stringify(A));
+    const editIdx = Number($("#al-edit-idx").value);
+    const entry = { ticker: tk, tipo, umbral: umb, activa: true, creada: new Date().toISOString() };
+    if (editIdx >= 0 && editIdx < A.length) A[editIdx] = entry;
+    else A.push(entry);
+    store("eia_alerts", A);
+    $("#al-cancel").click();
+    render();
+    EIA.notify(`✔ Alerta guardada para ${tk}`, () => { A = prev; store("eia_alerts", A); render(); });
+  };
+
+  window.onLocaleChange = render;
+  window.onTZChange = render;
+  window.onExternalDataChange = render;
+  render();
+};
+</script>
+</body>
+</html>

@@ -1,23 +1,177 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trading simulado · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"></head>
-<body data-page="trading"><main>
-<h1 data-i18n="trading_title">Trading simulado</h1>
-<p class="mut" data-i18n="disclaimer">Órdenes a mercado al último precio sintético. El efectivo y las posiciones se guardan en este navegador.</p>
-<div class="grid"><div class="card"><h2 style="margin-top:0" data-i18n="new_order">Orden</h2><form id="f" novalidate><label for="t" data-i18n="asset_label">Activo</label><select id="t"></select><label for="s" data-i18n="order_type">Lado</label><select id="s"><option value="C" data-i18n="btn_buy">Comprar</option><option value="V" data-i18n="btn_sell">Vender</option></select><label for="q" data-i18n="qty">Cantidad</label><input id="q" type="number" min="1" step="1" value="10" aria-describedby="msg"><p id="msg" role="status" class="mut"></p><button class="primary" type="submit" data-i18n="place_order">Enviar orden</button> <button type="button" id="rs">Reiniciar demo</button></form></div>
-<div class="card kpi"><div class="mut" data-i18n="available_cash">Efectivo</div><div class="v" id="cash"></div><div class="mut" style="margin-top:.6rem" data-i18n="portfolio">Valor del portafolio</div><div class="v" id="nav"></div></div></div>
-<h2 data-i18n="open_positions">Posiciones</h2><div class="tw"><table><thead><tr><th scope="col" data-i18n="col_ticker">Ticker</th><th scope="col" data-i18n="qty">Cant.</th><th scope="col" data-i18n="cost">Costo prom.</th><th scope="col" data-i18n="col_last">Último</th><th scope="col">P&amp;L</th></tr></thead><tbody id="tb"></tbody></table></div>
-<script src="js/common.js?v=s13_3_3"></script>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trading simulado · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="trading">
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+    <h1 tabindex="-1" data-i18n="trading_title">Trading simulado</h1>
+    <div class="row" style="gap:.4rem">
+      <span class="tag sim">ENTORNO SIMULADO · SIN EJECUCIÓN REAL</span>
+      <a class="btn sm" href="ordenes.html">📜 Ver Historial de órdenes</a>
+    </div>
+  </div>
+
+  <div id="storage-note-box" class="storage-note"><span>🔒 Almacenamiento local: su Lista de seguimiento, alertas, órdenes simuladas y preferencias se guardan únicamente en este navegador (localStorage); otro dispositivo o perfil empieza limpio.</span><a class="btn sm" href="configuracion.html">Gestionar datos locales</a></div>
+
+  <div class="grid" style="min-height:14rem">
+    <div class="card">
+      <h2 style="margin-top:0" data-i18n="new_order">Nueva orden simulada</h2>
+      <form id="f" novalidate>
+        <label for="t" data-i18n="asset_label">Activo</label>
+        <select id="t"></select>
+        <label for="s" data-i18n="order_type">Operación</label>
+        <select id="s">
+          <option value="C" data-i18n="btn_buy">Comprar (simulado)</option>
+          <option value="V" data-i18n="btn_sell">Vender (simulado)</option>
+        </select>
+        <label for="q" data-i18n="qty">Cantidad de unidades</label>
+        <input id="q" type="number" min="1" step="1" value="10" aria-describedby="msg">
+        <p id="est-cost" class="mut" style="font-size:.86rem;margin:.35rem 0"></p>
+        <p id="msg" role="alert" class="mut" style="min-height:1.3rem;margin:.3rem 0"></p>
+        <div class="row" style="gap:.4rem">
+          <button class="primary" type="submit" data-i18n="place_order">Ejecutar orden simulada</button>
+          <button type="button" id="rs">Reiniciar demo</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card kpi">
+      <div class="mut" data-i18n="available_cash">Efectivo simulado disponible</div>
+      <div class="v" id="cash">…</div>
+      <div class="mut" style="margin-top:.8rem" data-i18n="portfolio">Valor neto del portafolio (NAV)</div>
+      <div class="v" id="nav">…</div>
+      <p class="mut" style="font-size:.84rem;margin-top:.8rem">Precios anclados al cierre sintético (2026-11-11). Toda orden registra comprobante en <a href="ordenes.html">Historial de órdenes</a> y admite <strong>Deshacer (Ctrl+Z)</strong>.</p>
+    </div>
+  </div>
+
+  <h2 data-i18n="open_positions">Posiciones abiertas (simuladas)</h2>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" data-i18n="col_ticker">Ticker</th>
+          <th scope="col">Naturaleza</th>
+          <th scope="col" data-i18n="qty">Cantidad</th>
+          <th scope="col" data-i18n="cost">Costo prom.</th>
+          <th scope="col" data-i18n="col_last">Último (USD)</th>
+          <th scope="col">P&amp;L no realizado</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+</main>
 <script>
-let D,S;
-window.init=async()=>{ D=await loadJSON("10_dashboard_mercado.json"); const w=await loadJSON("11_watchlist_alertas_portafolio_demo.json"); S=store("eia_port")||JSON.parse(JSON.stringify(w.portafolio_demo));
- $("#t").innerHTML=D.map(d=>`<option>${d.ticker}</option>`).join(""); $("#f").onsubmit=e=>{e.preventDefault();orden()}; $("#rs").onclick=()=>{S=JSON.parse(JSON.stringify(w.portafolio_demo));store("eia_port",S);render("Demo reiniciada.")}; render(); };
-const px=t=>D.find(d=>d.ticker===t).ultimo;
-function orden(){ const t=$("#t").value,q=parseInt($("#q").value,10),lado=$("#s").value; if(!(q>=1)) return render("Ingrese una cantidad entera mayor o igual a 1.",1); const p=px(t),pos=S.posiciones.find(x=>x.ticker===t);
- if(lado==="C"){ if(q*p>S.efectivo) return render("Efectivo insuficiente para esa orden.",1); S.efectivo-=q*p; if(pos){pos.costo=(pos.costo*pos.cantidad+q*p)/(pos.cantidad+q);pos.cantidad+=q}else S.posiciones.push({ticker:t,cantidad:q,costo:p}); }
- else{ if(!pos||pos.cantidad<q) return render("No tiene esa cantidad para vender.",1); pos.cantidad-=q; S.efectivo+=q*p; S.posiciones=S.posiciones.filter(x=>x.cantidad>0); }
- store("eia_port",S); render(`Orden ejecutada: ${lado==="C"?"compra":"venta"} de ${q} ${t} a ${fmt.usd(p)}.`); }
-function render(msg,err){ $("#msg").textContent=msg||""; $("#msg").className=err?"err":"mut"; let nav=S.efectivo;
- $("#tb").innerHTML=S.posiciones.map(x=>{const p=px(x.ticker),pl=(p-x.costo)*x.cantidad;nav+=p*x.cantidad;return `<tr><th scope="row">${x.ticker}</th><td>${x.cantidad}</td><td>${fmt.n(x.costo)}</td><td>${fmt.n(p)}</td><td class="${fmt.cls(pl)}">${fmt.usd(pl)}</td></tr>`}).join(""); $("#cash").textContent=fmt.usd(S.efectivo); $("#nav").textContent=fmt.usd(nav); }
-window.onLocaleChange=()=>render();
-</script></main></body></html>
+let D, S, wDemo;
+const px = tk => D.find(d => d.ticker === tk)?.ultimo || 0;
+
+function updateEstimate() {
+  const tk = $("#t").value, q = Math.max(0, parseInt($("#q").value, 10) || 0);
+  if (!tk) return;
+  $("#est-cost").textContent = `Monto estimado (simulado): ${fmt.usd(q * px(tk))} (${q} × ${fmt.usd(px(tk))})`;
+}
+
+function orden() {
+  const tk = $("#t").value, q = parseInt($("#q").value, 10), lado = $("#s").value;
+  if (!(q >= 1)) return render("Ingrese una cantidad entera mayor o igual a 1.", 1);
+  const p = px(tk), pos = S.posiciones.find(x => x.ticker === tk);
+  const prevPort = JSON.parse(JSON.stringify(S));
+  const prevOrders = store("eia_orders") || [];
+
+  if (lado === "C") {
+    if (q * p > S.efectivo) return render(`Efectivo simulado insuficiente: requiere ${fmt.usd(q * p)} y dispone de ${fmt.usd(S.efectivo)}.`, 1);
+    S.efectivo -= q * p;
+    if (pos) { pos.costo = (pos.costo * pos.cantidad + q * p) / (pos.cantidad + q); pos.cantidad += q; }
+    else S.posiciones.push({ ticker: tk, cantidad: q, costo: p });
+  } else {
+    if (!pos || pos.cantidad < q) return render(`Posición insuficiente en ${tk}: intenta vender ${q} y posee ${pos ? pos.cantidad : 0}.`, 1);
+    pos.cantidad -= q;
+    S.efectivo += q * p;
+    S.posiciones = S.posiciones.filter(x => x.cantidad > 0);
+  }
+
+  store("eia_port", S);
+  const nextOrders = [...prevOrders, { fecha: new Date().toISOString(), lado: lado === "C" ? "COMPRA" : "VENTA", ticker: tk, cantidad: q, precio: p }];
+  store("eia_orders", nextOrders);
+
+  const confirmTxt = `✔ Orden SIMULADA confirmada: ${lado === "C" ? "compra" : "venta"} de ${q} ${tk} a ${fmt.usd(p)}.`;
+  render(confirmTxt, 0);
+  EIA.notify(confirmTxt, () => {
+    S = prevPort;
+    store("eia_port", S);
+    store("eia_orders", prevOrders);
+    render("Orden simulada revertida.", 0);
+  });
+}
+
+function render(msg, err) {
+  $("#msg").textContent = msg || "";
+  $("#msg").className = err ? "err" : "up";
+  let nav = S.efectivo;
+  if (!S.posiciones.length) {
+    $("#tb").innerHTML = `<tr><td colspan="6" class="l mut">Sin posiciones abiertas en cartera simulada.</td></tr>`;
+  } else {
+    $("#tb").innerHTML = S.posiciones.map(x => {
+      const p = px(x.ticker), pl = (p - x.costo) * x.cantidad;
+      nav += p * x.cantidad;
+      return `<tr data-ticker="${x.ticker}" tabindex="0">
+        <th scope="row"><a href="activo.html?t=${encodeURIComponent(x.ticker)}"><strong>${x.ticker}</strong></a></th>
+        <td><span class="tag sim">SIMULADO</span></td>
+        <td>${x.cantidad}</td>
+        <td>${fmt.usd(x.costo)}</td>
+        <td>${fmt.usd(p)}</td>
+        <td class="${fmt.cls(pl)}">${fmt.usd(pl)}</td>
+      </tr>`;
+    }).join("");
+  }
+  $("#cash").textContent = fmt.usd(S.efectivo);
+  $("#nav").textContent = fmt.usd(nav);
+  updateEstimate();
+}
+
+window.init = async () => {
+  D = await loadJSON("10_dashboard_mercado.json");
+  wDemo = await loadJSON("11_watchlist_alertas_portafolio_demo.json");
+  S = store("eia_port") || JSON.parse(JSON.stringify(wDemo.portafolio_demo));
+  $("#t").innerHTML = D.map(d => `<option value="${d.ticker}">${d.ticker} — ${d.nombre}</option>`).join("");
+
+  const reqT = EIA.getParams().get("t");
+  if (reqT && D.some(x => x.ticker === reqT)) {
+    $("#t").value = reqT;
+    EIA.updateTitleAndCrumbs(reqT);
+  } else if (reqT) {
+    EIA.showInvalidRoute(reqT);
+  }
+
+  $("#t").onchange = () => { EIA.clearInvalidRoute(); EIA.pushParam({ t: $("#t").value }, $("#t").value); updateEstimate(); };
+  $("#q").oninput = updateEstimate;
+  $("#f").onsubmit = e => { e.preventDefault(); orden(); };
+  $("#rs").onclick = () => {
+    const prev = JSON.parse(JSON.stringify(S));
+    S = JSON.parse(JSON.stringify(wDemo.portafolio_demo));
+    store("eia_port", S);
+    render("Cartera demo restaurada.", 0);
+    EIA.notify("Cartera demo restaurada", () => { S = prev; store("eia_port", S); render(); });
+  };
+  window.addEventListener("popstate", () => {
+    const qt = EIA.getParams().get("t");
+    if (qt && D.some(x => x.ticker === qt)) $("#t").value = qt;
+    updateEstimate();
+    EIA.focusHeading();
+  });
+  window.onLocaleChange = () => render();
+  render();
+};
+</script>
+</body>
+</html>
