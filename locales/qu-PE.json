@@ -50,5 +50,11 @@
   "storage_notice": "Kay navegadorllapim (localStorage) qhawana sinruyki waqaychakun.",
   "undo_btn": "Kutichiy",
   "back_to_market": "Qhatu qhawanaman kutiy",
-  "today": "kunan"
+  "today": "kunan",
+  "nav_estres": "Sasachakuy tupachina",
+  "estres_title": "Sasachakuy tupachina",
+  "mode_label": "Willakuy pukyu",
+  "mode_datalab": "🧪 DataLab (yachanapaq)",
+  "mode_real": "📡 Chiqap · Yahoo",
+  "disclaimer_real": "Chiqap Yahoo Finance yupaykuna ({corte}); yachanapaqllapuni, manam qullqi churaypaqchu."
 }

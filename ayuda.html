@@ -75,6 +75,21 @@
       <p class="mut">El <em>service worker</em> sirve el cascarón y los JSON sintéticos en caché, mostrando una franja superior que advierte que está sin conexión y que la fecha de corte de los datos es <strong>2026-11-11</strong>.</p>
     </details>
   </section>
+
+  <section class="card" style="margin-top:1.2rem">
+    <h2 style="margin-top:0">¿Qué se ejecuta en Python (GitHub Actions) y qué en su navegador (JavaScript)?</h2>
+    <p style="font-size:.9rem">El sistema funciona <strong>sin servidor dedicado</strong> mediante un contrato de archivos JSON validados:</p>
+    <div class="tw" style="min-height:auto">
+      <table>
+        <thead><tr><th scope="col" class="l">Componente</th><th scope="col" class="l">Dónde corre</th><th scope="col" class="l">Qué realiza</th></tr></thead>
+        <tbody>
+          <tr><td class="l"><strong>Pipeline Python (<code>pipeline/</code>)</strong></td><td class="l">GitHub Actions (nube, días hábiles)</td><td class="l">Descarga cierres ajustados de Yahoo Finance (<code>yfinance</code>), entrena los 36 modelos (18 clasificadores + 18 regresores), optimiza fronteras, calcula escenarios de estrés y valida <code>data_real/</code>.</td></tr>
+          <tr><td class="l"><strong>Contrato JSON (<code>data/</code> y <code>data_real/</code>)</strong></td><td class="l">Repositorio / GitHub Pages</td><td class="l"><code>DataLab</code> conserva el escenario sintético fijo (<code>2026-11-11</code>); <code>Reales · Yahoo</code> publica el corte bursátil más reciente validado.</td></tr>
+          <tr><td class="l"><strong>Interfaz HTML + CSS + JS</strong></td><td class="l">Su navegador (cliente)</td><td class="l">Lee los JSON publicados (no entrena modelos en el cliente), gestiona rutas URL, filtros, internacionalización y persiste su lista/órdenes simuladas en <code>localStorage</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </main>
 </body>
 </html>

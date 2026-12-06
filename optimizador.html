@@ -17,12 +17,12 @@
   <h1 tabindex="-1" data-i18n="opt_title">Optimizador de portafolios</h1>
   
   <!-- Aviso permanente de simulación exigido por Anexo A (P05) -->
-  <p class="aviso top" role="alert">
-    <strong>Aviso permanente:</strong> NSGA-II y NSGA-III están <strong>simulados</strong>; no se ejecutó ningún algoritmo genético/evolutivo en el navegador ni servidor. Las curvas y frentes provienen de datos sintéticos con fines educativos.
+  <p class="aviso top" id="opt-aviso" role="alert">
+    <strong>Aviso permanente:</strong> NSGA-II y NSGA-III en modo DataLab están <strong>simulados</strong> con fines educativos; en modo Reales · Yahoo son calculados en Python (<code>cvxpy</code> + <code>pymoo</code>) por GitHub Actions. Ningún resultado constituye asesoría de inversión.
   </p>
 
   <p class="lead">
-    Este módulo sintetiza las predicciones de los módulos anteriores: combina la frontera clásica de Markowitz con optimizaciones multiobjetivo modernas para los <strong>12 activos elegibles</strong> (aquellos con consenso binario SUBE y retorno proyectado positivo a 30 sesiones).
+    Este módulo sintetiza las predicciones de los módulos anteriores: combina la frontera clásica de Markowitz con optimizaciones multiobjetivo modernas para los <strong id="eleg-lead-cnt">activos elegibles</strong> (aquellos con consenso binario SUBE y retorno proyectado positivo a 30 sesiones).
   </p>
 
   <!-- Controles e interruptores de series (P05 Requisito 2) -->
@@ -72,11 +72,11 @@
         Para proteger la cartera contra activos con expectativas desfavorables, un activo ingresa al conjunto elegible únicamente si cumple dos condiciones simultáneas:
       </p>
       <ul style="font-size:.9rem;padding-left:1.2rem">
-        <li><strong>Consenso Clasificación:</strong> P(SUBE) \(\ge 0.5\) en el ensamble de 18 clasificadores.</li>
-        <li><strong>Proyección Regresión:</strong> Retorno proyectado a 30 sesiones \(> 0\).</li>
+        <li><strong>Consenso Clasificación:</strong> P(SUBE) ≥ 0,5 en el ensamble de 18 clasificadores.</li>
+        <li><strong>Proyección Regresión:</strong> Retorno proyectado a 30 sesiones > 0 %.</li>
       </ul>
       <p class="mut" style="font-size:.85rem;margin-bottom:0">
-        Activos elegibles determinados (12): <code>AMZN, NVDA, BVN, SCCO, BHP, B, XLV, XLP, XLU, SPY, QQQ, EPU</code>.
+        Activos elegibles del corte activo (<span id="eleg-cnt">…</span>): <code id="eleg-cod">cargando desde JSON…</code>.
       </p>
     </section>
 

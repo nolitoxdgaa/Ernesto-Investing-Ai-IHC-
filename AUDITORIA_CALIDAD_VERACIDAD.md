@@ -123,3 +123,19 @@ Las siguientes pruebas deben ser confirmadas directamente en el navegador por lo
 | **Aceleradores sin exclusión (G.5.4)** | ✅ Cumplido | `Ctrl+K` / `/` (+ botón Buscar), menú contextual por clic derecho o `Shift+F10`, tecla `S`, `Ctrl+Z` (+ botón Deshacer en toast) y arrastre con botón alternativo (WCAG 2.5.7), sin secuestrar atajos del navegador. |
 | **PWA y aviso sin conexión (G.5.5)** | ✅ Cumplido | `manifest.webmanifest`, íconos `192`/`512` px y `sw.js` con precaché de las 17 vistas + 13 JSON y franja `#offline-banner` citando fecha de corte `2026-11-11`. |
 | **Integridad de participantes y créditos (G.10)** | ✅ Cumplido | Crédito CC BY 4.0 al Prof. Ernesto D. Cancho-Rodríguez y referencia documental al Equipo A (`5619db6`); modelo mental declarado «sin evidencia» al no inventar entrevistas. |
+
+
+---
+
+## 8. Actualización de Cierre — Semana 15 (Proyecto Final: Modo Real Yahoo, CI/CD Actions y Módulo #18)
+
+> **Fecha de cierre:** 5 de diciembre de 2026  
+> **Evolución:** `w15-antes` (`8de8dbb`) → versión final desplegada con GitHub Pages y GitHub Actions (18 pantallas).
+
+| Criterio Semana 15 | Estado | Evidencia Reproducible |
+|:-------------------|:------:|:-----------------------|
+| **Modo dual `DataLab` y `Reales · Yahoo` (`?modo=real`)** | ✅ Cumplido | Selector `#modo-sel` en barra superior + validación de `data_real/meta.json` y botón seguro «Volver a DataLab». |
+| **Inmutabilidad de `data/` y cero cifras escritas a mano (F.4.4)** | ✅ Cumplido | Verificado criptográficamente por `tools/validar_contrato.py` (`sha256_data.json`) y corregido `H-W15-01` en `optimizador.html`. |
+| **Módulo Nuevo #18 (`estres.html` — Receta F.4.3 completa)** | ✅ Cumplido | `pipeline/estres.py` → `data_real/14_estres_y_correlacion.json` + `estres.html` + `js/estres.js` + `sw.js` + 5 locales + `tests/unit/estres.test.mjs`. |
+| **Prevención de errores en Trading (`H-W15-03`)** | ✅ Cumplido | Diálogo modal nativo `<dialog id="confirm-ord-dlg">` con desglose previo de efectivo y monto antes de ejecutar, conservando `Ctrl+Z`. |
+| **CI/CD automatizado en GitHub Actions (`qa.yml` y `actualizar-datos.yml`)** | ✅ Cumplido | Workflows configurados con pruebas unitarias Node, validador Python, Gitleaks y suite E2E Playwright sobre las 18 vistas. |

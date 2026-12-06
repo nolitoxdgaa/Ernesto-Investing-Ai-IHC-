@@ -27,3 +27,11 @@ dist/
 # IDEs
 .vscode/
 .idea/
+
+# Python y pruebas Playwright / Node
+__pycache__/
+*.py[cod]
+pipeline/.cache/
+tests/node_modules/
+tests/playwright-report/
+tests/test-results/

@@ -48,6 +48,12 @@ const I18N_DICTS = {
     "nav_portafolios": "Portafolios por riesgo",
     "portafolios_title": "Portafolios por riesgo",
     "nav_backtesting": "Backtesting histórico",
+    "nav_estres": "Simulador de estrés",
+    "estres_title": "Simulador de estrés y correlación",
+    "mode_label": "Fuente de datos",
+    "mode_datalab": "🧪 DataLab (sintético)",
+    "mode_real": "📡 Reales · Yahoo",
+    "disclaimer_real": "Datos reales de precios de Yahoo Finance (yfinance, corte {corte}); 36 modelos entrenados en Python (GitHub Actions) con fines educativos. No constituye asesoría de inversión.",
     "backtesting_title": "Backtesting histórico",
     "nav_trade": "Trading simulado",
     "trading_title": "Trading simulado",
@@ -166,6 +172,12 @@ const I18N_DICTS = {
     "nav_portafolios": "Risk Portfolios",
     "portafolios_title": "Risk Portfolios",
     "nav_backtesting": "Historical Backtesting",
+    "nav_estres": "Stress & Correlation Lab",
+    "estres_title": "Stress & Correlation Lab",
+    "mode_label": "Data source",
+    "mode_datalab": "🧪 DataLab (synthetic)",
+    "mode_real": "📡 Real · Yahoo",
+    "disclaimer_real": "Real market prices from Yahoo Finance (yfinance, cutoff {corte}); 36 models trained in Python (GitHub Actions) for educational use only. Not investment advice.",
     "backtesting_title": "Historical Backtesting",
     "nav_trade": "Paper Trading",
     "trading_title": "Paper Trading",
@@ -284,6 +296,12 @@ const I18N_DICTS = {
     "nav_portafolios": "محافظ حسب المخاطر",
     "portafolios_title": "محافظ حسب المخاطر",
     "nav_backtesting": "الاختبار التاريخي",
+    "nav_estres": "مختبر الضغط والارتباط",
+    "estres_title": "مختبر الضغط والارتباط",
+    "mode_label": "مصدر البيانات",
+    "mode_datalab": "🧪 مختبر البيانات (اصطناعي)",
+    "mode_real": "📡 بيانات حقيقية · ياهو",
+    "disclaimer_real": "بيانات أسعار حقيقية من ياهو فاينانس (تاريخ القطع {corte})؛ ٣٦ نموذجاً مدرباً لأغراض تعليمية فقط وليست نصيحة استثمارية.",
     "backtesting_title": "الاختبار التاريخي",
     "nav_trade": "تداول افتراضي",
     "trading_title": "تداول افتراضي",
@@ -373,6 +391,12 @@ const I18N_DICTS = {
     "nav_portafolios": "リスク別ポートフォリオ",
     "portafolios_title": "リスク別ポートフォリオ",
     "nav_backtesting": "履歴バックテスト",
+    "nav_estres": "ストレステスト・相関",
+    "estres_title": "ストレステスト・相関分析",
+    "mode_label": "データソース",
+    "mode_datalab": "🧪 DataLab（合成）",
+    "mode_real": "📡 実データ・Yahoo",
+    "disclaimer_real": "Yahoo Finance 実データ（基準日 {corte}）・教育目的（投資助言ではありません）。",
     "backtesting_title": "履歴バックテスト",
     "nav_trade": "模擬取引",
     "trading_title": "模擬取引",
@@ -433,6 +457,12 @@ const I18N_DICTS = {
     "nav_portafolios": "Kimsa chiki qullqi",
     "portafolios_title": "Kimsa chiki qullqi",
     "nav_backtesting": "Ñawpaq tupachiy",
+    "nav_estres": "Sasachakuy tupachina",
+    "estres_title": "Sasachakuy tupachina",
+    "mode_label": "Willakuy pukyu",
+    "mode_datalab": "🧪 DataLab (yachanapaq)",
+    "mode_real": "📡 Chiqap · Yahoo",
+    "disclaimer_real": "Chiqap Yahoo Finance yupaykuna ({corte}); yachanapaqllapuni, manam qullqi churaypaqchu.",
     "backtesting_title": "Ñawpaq tupachiy",
     "nav_trade": "Yachapay rantinakuy",
     "trading_title": "Yachapay rantinakuy",
@@ -479,7 +509,8 @@ const NAV_GROUPS = [
   { id: "portfolio", key: "grp_portfolio", items: [
     ["optimizador.html", "nav_opt", "optimizador"],
     ["portafolios.html", "nav_portafolios", "portafolios"],
-    ["backtesting.html", "nav_backtesting", "backtesting"]
+    ["backtesting.html", "nav_backtesting", "backtesting"],
+    ["estres.html", "nav_estres", "estres"]
   ]},
   { id: "trade", key: "grp_trade", items: [
     ["trading.html", "nav_trade", "trading"],
@@ -518,7 +549,22 @@ function store(k, v) {
   }
 }
 
-function getLocale() { return store("eia_locale") || "es-PE"; }
+function getLocale() {
+  try {
+    const ql = new URLSearchParams(window.location.search).get("lang");
+    if (ql && LOCALES_INFO[ql]) { store("eia_locale", ql); return ql; }
+  } catch (_) {}
+  return store("eia_locale") || "es-PE";
+}
+
+let realMetaCache = null;
+function getModo() {
+  try {
+    const qm = new URLSearchParams(window.location.search).get("modo");
+    if (qm === "real" || qm === "profesor") { store("eia_modo", qm); return qm; }
+  } catch (_) {}
+  return store("eia_modo") === "real" ? "real" : "profesor";
+}
 function getTZ() { return store("eia_tz") || "America/Lima"; }
 function isPseudo() { return !!store("eia_pseudo"); }
 
@@ -573,11 +619,56 @@ const fmt = {
 };
 
 const cache = {};
+async function ensureRealMeta() {
+  if (realMetaCache) return realMetaCache;
+  const r = await fetch("data_real/meta.json", { cache: "no-cache" });
+  if (!r.ok) throw new Error("Aún no hay datos reales publicados (data_real/meta.json no disponible)");
+  realMetaCache = await r.json();
+  updateModeNotices();
+  return realMetaCache;
+}
+
+function updateModeNotices() {
+  const modo = getModo();
+  const foot = $("main p.aviso-footer");
+  if (foot) {
+    if (modo === "real" && realMetaCache) {
+      foot.textContent = t("disclaimer_real", { corte: realMetaCache.fecha_corte || "—" }) + (realMetaCache.stale ? " [Aviso: corte con más de 5 sesiones hábiles de antigüedad]" : "");
+    } else {
+      foot.textContent = t("disclaimer");
+    }
+  }
+  const optReal = $("#modo-sel option[value='real']");
+  if (optReal && realMetaCache?.fecha_corte) {
+    optReal.textContent = `${t("mode_real")} (${realMetaCache.fecha_corte})`;
+  }
+}
+
 async function loadJSON(name) {
-  if (cache[name]) return cache[name];
+  const modo = getModo();
+  const key = modo + ":" + name;
+  if (cache[key]) return cache[key];
+  if (modo === "real") {
+    const meta = await ensureRealMeta();
+    const ver = encodeURIComponent(meta.generado_en || meta.fecha_corte || "w15");
+    const r = await fetch(`data_real/${name}?v=${ver}`);
+    if (!r.ok) throw new Error(`Publicación real parcial: falta data_real/${name} (${r.status})`);
+    return cache[key] = await r.json();
+  }
   const r = await fetch("data/" + name);
   if (!r.ok) throw new Error("No se pudo leer data/" + name + " (" + r.status + ")");
-  return cache[name] = await r.json();
+  return cache[key] = await r.json();
+}
+
+function setModo(m) {
+  const next = m === "real" ? "real" : "profesor";
+  store("eia_modo", next);
+  syncUrl({ modo: next === "real" ? "real" : null }, "replace");
+  buildShell();
+  const errAl = $("main p.err[role='alert']");
+  if (errAl) errAl.remove();
+  if (window.onModoChange) Promise.resolve(window.onModoChange(next)).catch(showError);
+  else if (window.init) Promise.resolve(window.init()).catch(showError);
 }
 
 /* ================= ENRUTADOR URL, MIGAS, FOCO Y TÍTULO ÚNICO ================= */
@@ -747,6 +838,7 @@ function hydrateMainAndOverlays() {
   }
 
   applyI18n();
+  updateModeNotices();
   updateTitleAndCrumbs();
 }
 
@@ -793,6 +885,7 @@ function buildShell() {
       <div class="bar-tools">
         <button id="cmd-open" type="button" class="sm" aria-label="Abrir buscador de activos y comandos (Ctrl+K)">🔍 <span>${t("cmd_btn")}</span> <kbd>Ctrl+K</kbd></button>
         <button id="pwa-btn" type="button" class="sm" ${deferredInstallPrompt ? "" : "hidden"} title="Instalar aplicación PWA">⬇ ${t("install_pwa")}</button>
+        <select id="modo-sel" class="modo-sel" aria-label="${t('mode_label')}" style="width:auto;padding:.28rem .45rem;font-size:.83rem;min-height:1.95rem"><option value="profesor" ${getModo() === "profesor" ? "selected" : ""}>${t("mode_datalab")}</option><option value="real" ${getModo() === "real" ? "selected" : ""}>${t("mode_real")}${realMetaCache?.fecha_corte ? " (" + realMetaCache.fecha_corte + ")" : ""}</option></select>
         <select id="lang-sel" aria-label="${t("lang_label")}" style="width:auto;padding:.28rem .45rem;font-size:.83rem;min-height:1.95rem">${langOpts}</select>
         <select id="tz-sel" aria-label="${t("tz_label")}" style="width:auto;padding:.28rem .45rem;font-size:.83rem;min-height:1.95rem">${tzOpts}</select>
         <label style="display:inline-flex;align-items:center;gap:.25rem;font-size:.8rem;margin:0;cursor:pointer;min-height:1.95rem">
@@ -839,6 +932,7 @@ function buildShell() {
     $("#tema").setAttribute("aria-pressed", next === "dark");
     if (window.onTheme) window.onTheme(next);
   });
+  $("#modo-sel")?.addEventListener("change", e => setModo(e.target.value));
   $("#lang-sel")?.addEventListener("change", e => setLocale(e.target.value));
   $("#tz-sel")?.addEventListener("change", e => setTZ(e.target.value));
   $("#pseudo-chk")?.addEventListener("change", e => setPseudo(e.target.checked));
@@ -1024,12 +1118,18 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 function showError(e) {
   const m = $("main");
   if (m) {
-    m.insertAdjacentHTML("afterbegin", `<p class="err" role="alert">${e.message}. Abra el sitio desde un servidor HTTP local (ej. <code>python -m http.server 8000</code> o GitHub Pages).</p>`);
+    const btnBack = getModo() === "real" ? ` <button type="button" class="sm primary" id="btn-back-datalab">Volver a DataLab</button>` : "";
+    m.insertAdjacentHTML("afterbegin", `<p class="err" role="alert">${e.message}. ${getModo() === "real" ? "Puede volver al escenario fijo DataLab sin perder su sesión." : "Abra el sitio desde un servidor HTTP local o GitHub Pages."}${btnBack}</p>`);
+    $("#btn-back-datalab")?.addEventListener("click", () => setModo("profesor"));
   }
 }
 
 const EIA = {
   TICKER_LIST,
+  datos: loadJSON,
+  getModo,
+  setModo,
+  getRealMeta: () => realMetaCache,
   getParams,
   pushParam: (patch, extra) => syncUrl(patch, "push", extra),
   replaceParam: (patch, extra) => syncUrl(patch, "replace", extra),

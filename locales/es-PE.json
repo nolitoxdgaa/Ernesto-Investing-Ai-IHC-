@@ -114,5 +114,11 @@
   "ethics_title": "Declaración de Veracidad, Créditos e IA (G.10)",
   "ethics_decl": "Todos los precios, pronósticos y carteras son sintéticos (anclados al cierre 2026-11-11). No constituye asesoría de inversión.",
   "team_title": "Equipo y créditos de referencia",
-  "version_info": "Versión 3.0 Web-First & Modelo Conceptual (Semana 14 · IHC 2026-II)"
+  "version_info": "Versión 3.0 Web-First & Modelo Conceptual (Semana 14 · IHC 2026-II)",
+  "nav_estres": "Simulador de estrés",
+  "estres_title": "Simulador de estrés y correlación",
+  "mode_label": "Fuente de datos",
+  "mode_datalab": "🧪 DataLab (sintético)",
+  "mode_real": "📡 Reales · Yahoo",
+  "disclaimer_real": "Datos reales de precios de Yahoo Finance (yfinance, corte {corte}); 36 modelos entrenados en Python (GitHub Actions) con fines educativos. No constituye asesoría de inversión."
 }

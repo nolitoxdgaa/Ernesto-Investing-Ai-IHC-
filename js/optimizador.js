@@ -23,6 +23,18 @@
 
   window.init = async function() {
     O = await loadJSON("07_optimizador_markowitz_nsga.json");
+    const nEleg = (O.elegibles || []).length;
+    if ($("#eleg-cnt")) $("#eleg-cnt").textContent = String(nEleg);
+    if ($("#eleg-lead-cnt")) $("#eleg-lead-cnt").textContent = `${nEleg} activos elegibles`;
+    if ($("#eleg-cod")) $("#eleg-cod").textContent = (O.elegibles || []).join(", ") || "ninguno";
+    const lblMkw = $("label[for='chk-mkw-eleg'] span") || $("#chk-mkw-eleg")?.nextElementSibling;
+    if (lblMkw) lblMkw.textContent = `Markowitz (${nEleg} elegibles)`;
+    const av = $("#opt-aviso");
+    if (av && window.EIA) {
+      av.innerHTML = EIA.getModo() === "real"
+        ? `<strong>Modo Reales · Yahoo:</strong> Fronteras calculadas en Python (<code>cvxpy</code> CLARABEL y <code>pymoo</code> NSGA-II/III) sobre cierres reales ajustados. ${esc(O.nota || "")} No es asesoría de inversión.`
+        : `<strong>Modo DataLab (sintético):</strong> NSGA-II y NSGA-III están <strong>simulados</strong> a partir de perturbaciones de la frontera con fines educativos. ${esc(O.nota || "")}`;
+    }
 
     // Construir lista unificada de puntos de los frentes
     allPoints = [

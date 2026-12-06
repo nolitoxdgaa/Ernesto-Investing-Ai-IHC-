@@ -114,5 +114,11 @@
   "ethics_title": "Veracity, Credits & AI Disclosure (G.10)",
   "ethics_decl": "All prices, forecasts, and portfolios are synthetic (anchored to 2026-11-11). Not investment advice.",
   "team_title": "Team & Reference Credits",
-  "version_info": "Version 3.0 Web-First & Conceptual Model (Week 14 · HCI 2026-II)"
+  "version_info": "Version 3.0 Web-First & Conceptual Model (Week 14 · HCI 2026-II)",
+  "nav_estres": "Stress & Correlation Lab",
+  "estres_title": "Stress & Correlation Lab",
+  "mode_label": "Data source",
+  "mode_datalab": "🧪 DataLab (synthetic)",
+  "mode_real": "📡 Real · Yahoo",
+  "disclaimer_real": "Real market prices from Yahoo Finance (yfinance, cutoff {corte}); 36 models trained in Python (GitHub Actions) for educational use only. Not investment advice."
 }

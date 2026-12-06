@@ -26,6 +26,7 @@ PAGES = [
     ("optimizador.html", "optimizador"),
     ("portafolios.html", "portafolios"),
     ("backtesting.html", "backtesting"),
+    ("estres.html", "estres"),
     ("perfil.html", "perfil"),
     ("configuracion.html", "configuracion"),
     ("ayuda.html", "ayuda"),

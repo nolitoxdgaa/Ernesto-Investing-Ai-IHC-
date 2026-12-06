@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Simulador de estrés y correlación · Ernesto Investing AI</title>
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/vendor/echarts.min.js"></script>
+</head>
+<body data-page="estres">
+<header class="top"></header>
+<nav id="migas-wrap" class="migas-wrap" aria-label="Ruta de navegación"><ol class="migas" id="migas-ol"></ol></nav>
+<script src="js/common.js?v=w14"></script>
+<main id="contenido">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+    <h1 tabindex="-1" data-i18n="estres_title">Simulador de estrés y correlación</h1>
+    <span class="tag sim">MÓDULO DE RIESGO PARAMÉTRICO · EDUCATIVO</span>
+  </div>
+
+  <p class="aviso top" id="est-aviso" role="note">
+    <strong>Simulación educativa de estrés:</strong> estima pérdidas potenciales ante choques históricos/factoriales a partir de Beta, volatilidad anual, CVaR 95 % y la matriz de correlación del corte activo. No constituye predicción exacta de crisis ni asesoría de inversión.
+  </p>
+
+  <div class="card" style="margin-bottom:1rem">
+    <div class="row" style="justify-content:space-between;align-items:end">
+      <div>
+        <label for="est-cartera">1. Cartera a someter a prueba:</label>
+        <select id="est-cartera" style="max-width:19rem">
+          <option value="Moderado">Portafolio Moderado (NSGA-II)</option>
+          <option value="Conservador">Portafolio Conservador (NSGA-II)</option>
+          <option value="Agresivo">Portafolio Agresivo (NSGA-II)</option>
+          <option value="Igual ponderado (1/N)">Referencia Igual ponderado (1/N)</option>
+          <option value="personal">Mi cartera simulada (Trading local)</option>
+        </select>
+      </div>
+      <div>
+        <label for="est-escenario">2. Escenario de choque adverso:</label>
+        <select id="est-escenario" style="max-width:23rem"></select>
+      </div>
+      <div class="row" style="gap:.4rem">
+        <a class="btn sm" href="portafolios.html">Ajustar nivel de riesgo</a>
+        <a class="btn sm primary" href="trading.html">Ir a Trading simulado</a>
+      </div>
+    </div>
+    <p id="est-metodo" class="mut" style="margin:.55rem 0 0;font-size:.86rem;min-height:1.35rem">…</p>
+  </div>
+
+  <div class="grid" id="est-kpis" style="min-height:6.9rem;margin-bottom:1rem">
+    <div class="card kpi"><div class="mut">Impacto estimado en cartera</div><div class="v" id="ek-pct">…</div></div>
+    <div class="card kpi"><div class="mut">Variación sobre US$ 100.000</div><div class="v" id="ek-usd">…</div></div>
+    <div class="card kpi"><div class="mut">Correlación interna media</div><div class="v" id="ek-corr">…</div></div>
+    <div class="card kpi"><div class="mut">Activo de mayor sensibilidad</div><div class="v" id="ek-worst">…</div></div>
+  </div>
+
+  <div id="est-empty" class="card" hidden style="margin-bottom:1rem;border-inline-start:4px solid var(--warn)">
+    <h2 style="margin-top:0">Su cartera simulada aún no tiene posiciones abiertas</h2>
+    <p>Para evaluar su cartera personal bajo escenarios de estrés, primero registre al menos una compra simulada o elija una de las tres carteras recomendadas en el selector superior.</p>
+    <a class="btn primary" href="trading.html">+ Crear posición en Trading simulado</a>
+  </div>
+
+  <div class="two" style="margin-bottom:1.2rem">
+    <section class="card">
+      <h2 style="margin-top:0" id="est-chart-h2">Contribución al choque por activo en cartera</h2>
+      <div id="est-chart" class="chart" role="img" aria-label="Gráfico horizontal de caída porcentual estimada por activo bajo el escenario seleccionado"></div>
+    </section>
+    <aside class="card">
+      <h2 style="margin-top:0">Diagnóstico de diversificación</h2>
+      <div id="est-diag" style="font-size:.9rem" aria-live="polite">Cargando diagnóstico…</div>
+    </aside>
+  </div>
+
+  <h2>Matriz de correlación entre los principales activos de la cartera</h2>
+  <p class="mut" style="margin-top:0;font-size:.86rem">Doble codificación accesible (WCAG 1.4.1): valor numérico y nivel (<code>▲ Alta ≥ 0,65</code> · <code>■ Media 0,30–0,64</code> · <code>▼ Baja &lt; 0,30</code>).</p>
+  <div class="tw" style="margin-bottom:1.3rem" tabindex="0" role="region" aria-label="Matriz de correlación de la cartera">
+    <table id="est-corr-tbl"></table>
+  </div>
+
+  <h2>Detalle completo por activo en la cartera seleccionada</h2>
+  <div class="tw" tabindex="0" role="region" aria-label="Tabla detallada de impacto por activo">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Activo</th>
+          <th scope="col" class="l">Grupo</th>
+          <th scope="col">Peso cartera</th>
+          <th scope="col">Choque activo</th>
+          <th scope="col">Contribución</th>
+          <th scope="col">CVaR 95 % (1d)</th>
+          <th scope="col">Máx. DD (504s)</th>
+          <th scope="col">Clasificación</th>
+        </tr>
+      </thead>
+      <tbody id="est-tb"></tbody>
+    </table>
+  </div>
+</main>
+<script src="js/estres.js?v=w15"></script>
+</body>
+</html>

@@ -1,94 +1,108 @@
-# Ernesto Investing AI — Sistema Web Integrado (Semana 14: Modelo Conceptual, Web-First y PWA)
+<div align="center">
 
-> **Interacción Hombre-Computador (202W0606) · Escuela de Ingeniería de Software · FISI · UNMSM · 2026-II**  
-> Docente: Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA (GWU)
+# Ernesto Investing AI — Proyecto Final Integrado (Semana 15)
 
----
+**Sistema web educativo de análisis bursátil, predicción multi-modelo, optimización de carteras y simulación de estrés con datos sintéticos (DataLab) y datos reales de Yahoo Finance actualizados automáticamente en GitHub Actions.**
 
-## 📌 1. Descripción del Sistema y Punto de Partida (G.3)
+[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github)](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/)
+[![QA](https://github.com/nolitoxdgaa/Ernesto-Investing-Ai-IHC-/actions/workflows/qa.yml/badge.svg)](https://github.com/nolitoxdgaa/Ernesto-Investing-Ai-IHC-/actions/workflows/qa.yml)
+[![Datos](https://github.com/nolitoxdgaa/Ernesto-Investing-Ai-IHC-/actions/workflows/actualizar-datos.yml/badge.svg)](https://github.com/nolitoxdgaa/Ernesto-Investing-Ai-IHC-/actions/workflows/actualizar-datos.yml)
+[![WCAG 2.2 AA](https://img.shields.io/badge/accesibilidad-WCAG%202.2%20AA-005a9c)](#accesibilidad-internacionalizaci%C3%B3n-y-pwa)
+[![Licencia](https://img.shields.io/badge/licencia-CC%20BY%204.0-lightgrey)](LICENSE)
 
-**Ernesto Investing AI** es una plataforma web integrada para análisis bursátil educativo basada en datos sintéticos con patrones realistas (anclados al cierre del `2026-11-11`). En la **Semana 14**, el sistema evolucionó desde nuestra propia línea base de la Semana 13 (commit de partida declarado `d8bd772`, etiqueta `w14-antes`) para consolidar un **modelo conceptual explícito con glosario unificado**, **comportamiento web genuino (URLs compartibles + History API)**, **estabilidad visual medida (CLS ≤ 0,10)**, **aceleradores de escritorio inclusivos** y **capacidad PWA instalable con aviso de corte sin conexión**.
+https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/
 
-### Arquitectura de Información: 17 Pantallas en 6 Bloques (G.4)
-1. **Mercado:**
-   - `index.html` (*Panel de mercado*): visión general, tarjetas SPY/QQQ/EPU, gráfico de velas OHLCV de 120 sesiones y tabla filtrable de los 26 activos (`?t=NVDA&g=...`).
-   - `activo.html` (*Detalle de activo*): vista dedicada por símbolo (`?t=NVDA&r=120`) con velas + volumen, métricas de riesgo, consenso de clasificación, proyección a 30 sesiones y acciones rápidas (seguir, comparar, simular orden).
-   - `comparador.html` (*Comparador de activos*): comparación simultánea de 2 a 4 activos en Base 100 (`?activos=NVDA,MSFT,SPY`), presets rápidos y tabla cruzada de señales.
-2. **Vigilancia:**
-   - `watchlist.html` (*Lista de seguimiento*): seguimiento de activos con minigráficos de 60 sesiones, arrastrar y soltar con alternativa de botón accesible (WCAG 2.5.7), CRUD completo de alertas de precio/variación (alta, edición, pausa, baja) y **Deshacer (`Ctrl+Z`)**.
-3. **Modelos y señales:**
-   - `recomendaciones.html` (*Recomendaciones*): regla explícita de derivación sobre Clasificación + Regresión a 30 sesiones, resaltado de **señales en conflicto** (`?estado=conflicto`) y flujo de aceptar/descartar con Deshacer.
-   - `clasificacion.html` (*Clasificación binaria*): mapa de calor 26 activos × 18 modelos estrictamente binario (`▲ SUBE` / `▼ BAJA`) con URL compartible (`?t=AAPL&fam=ML`).
-   - `regresion.html` (*Regresión a 30 sesiones*): proyección a 30 sesiones bursátiles con mediana del ensamble, banda `p10–p90`, cono de volatilidad y tabla accesible (`?t=SPY&fam=DL`).
-4. **Cartera:**
-   - `optimizador.html` (*Optimizador de portafolios*): frontera de Markowitz y frentes simulados NSGA-II / NSGA-III (`?univ=elegibles`).
-   - `portafolios.html` (*Portafolios por riesgo*): carteras Conservador, Moderado y Agresivo con justificación por activo y carga directa a Trading (`?nivel=Moderado`).
-   - `backtesting.html` (*Backtesting histórico*): evaluación walk-forward de 252 sesiones frente a `SPY`, `QQQ`, `EPU` e igual ponderado (`1/N`).
-5. **Operación:**
-   - `trading.html` (*Trading simulado*): formulario validado de compra/venta simulada con efectivo disponible, NAV, etiqueta permanente `ENTORNO SIMULADO` y Deshacer (`Ctrl+Z`).
-   - `ordenes.html` (*Historial de órdenes*): bitácora filtrable por tipo (`?lado=COMPRA`), exportación CSV, reversión de última orden y hora local según huso horario elegido.
-   - `leaderboard.html` (*Ranking de la liga*): tabla comparativa de desempeño de la liga frente al portafolio simulado del usuario.
-6. **Cuenta:**
-   - `perfil.html` (*Perfil de inversionista*), `configuracion.html` (*Configuración* de idioma, huso horario, tema y gestión/vaciado transparente de `localStorage`), `ayuda.html` (*Centro de ayuda* con glosario único y tabla de atajos) y `acercade.html` (*Acerca de* con créditos y declaración ética).
+</div>
+
+> **Aviso Educativo Permanente:** Proyecto académico del curso **Interacción Hombre-Computador (202W0606 · 2026-II · FISI-UNMSM)** a cargo del **Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez, MBA (GWU)**. Todos los pronósticos, fronteras, escenarios de estrés y órdenes son **educativos y simulados**: no se conectan cuentas bancarias, no se ejecutan órdenes reales y nada constituye asesoría financiera ni recomendación de inversión.
 
 ---
 
-## 🌐 2. Capacidades Web-First, Aceleradores, i18n y PWA (G.5 y G.6)
+## 📌 1. Evolución Propia y Trazabilidad del Proyecto
 
-- **URL como estado y navegación nativa:** `history.pushState` / `replaceState` + `popstate` en más de 8 módulos; soporte completo de botones *Atrás/Adelante*, recarga `F5`, marcadores, migas de ubicación, `document.title` único por vista, traslado de foco al `<h1>` y manejo explícito de rutas inválidas (`activo.html?t=ZZZZ`, `404.html`).
-- **Aceleradores sin exclusión (G.5.4):**
-  - `Ctrl+K` o `/` (y botón visible **🔍 Buscar**): paleta global de comandos y activos.
-  - Clic derecho o `Shift+F10` sobre cualquier fila con activo: menú contextual accesible.
-  - Tecla `S`: seguir o quitar activo de la Lista de seguimiento.
-  - `Ctrl+Z` (y botón visible **Deshacer** en aviso emergente): revierte alta/baja en lista, alertas, recomendaciones y órdenes simuladas.
-  - Ningún atajo nativo del navegador (`Ctrl+T`, `Ctrl+W`, `Ctrl+L`, `Ctrl+R`, `F5`) es interceptado.
-- **Internacionalización mantenida (G.6):** `es-PE`, `en-US`, `ar-EG` (`dir="rtl"` con propiedades lógicas CSS), `ja-JP` (borrador) y `qu-PE` (borrador), formatos `Intl` sin alterar montos en USD y selector de huso horario (`America/Lima`, `America/New_York`, `UTC`, `Asia/Tokyo`).
-- **PWA instalable (G.5.5):** `manifest.webmanifest`, íconos `192×192` y `512×512`, ECharts 5.5.1 servido localmente (`js/vendor/echarts.min.js`) y `sw.js` que precachea las 17 pantallas y los 13 JSON sintéticos, mostrando una franja explícita sin conexión con la fecha de corte `2026-11-11`.
+Este repositorio conserva la evolución continua de nuestro equipo desde la Semana 12 hasta el Proyecto Final de la Semana 15:
+- **Semana 12–13 (`d8bd772` · tag `w14-antes`):** Integración inicial de 13 pantallas, accesibilidad WCAG 2.2 AA e internacionalización en 5 locales (`es-PE`, `en-US`, `ar-EG` RTL, `ja-JP`, `qu-PE`).
+- **Semana 14 (`8de8dbb` · tags `w14-despues` / `w15-antes`):** Modelo conceptual explícito (glosario unificado *«Regresión a 30 sesiones»*), arquitectura web-first con `History API`, optimización anti-CLS (`≤ 0,05`), aceleradores accesibles (`Ctrl+K`, `Ctrl+Z`, `Shift+F10`) y PWA offline (`sw.js`).
+- **Semana 15 (Proyecto Final):** Integración de **modo dual de datos (`DataLab` vs. `Reales · Yahoo`)**, pipeline automatizado en la nube (`pipeline/` + `.github/workflows/actualizar-datos.yml`), aseguramiento continuo de calidad (`.github/workflows/qa.yml`), mejoras de usabilidad/prevención de errores medidas antes y después (**Líneas A y B**) y el **Módulo Nuevo #18: Simulador de Estrés y Correlación (`estres.html` · Línea C)**.
 
 ---
 
-## 🔗 3. Enlaces y Trazabilidad de Commits
+## 🔄 2. Los Dos Modos de Datos: `DataLab` y `Reales · Yahoo`
 
-- **Sistema Desplegado (GitHub Pages):** https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/
-- **Repositorio de Código:** https://github.com/nolitoxdgaa/Ernesto-Investing-Ai-IHC-
-- **Commit de partida Semana 14 (`w14-antes`):** `d8bd772`
-- **Prototipo previo en Figma:** https://tame-wifi-31309741.figma.site
+El selector superior de la barra global (y el parámetro URL `?modo=real`) alterna en vivo entre ambas fuentes bajo el mismo contrato JSON (`docs/CONTRATO_DATOS.md`):
+
+| Modo | Naturaleza de los Datos | Carpeta | Uso Principal |
+|:-----|:------------------------|:--------|:--------------|
+| **🧪 DataLab** (por defecto) | Escenario sintético inmutable precargado para laboratorio, anclado al `2026-11-11` (`data/` no se modifica). | `data/` (13 JSON) | Pruebas reproducibles y comparación determinista. |
+| **📡 Reales · Yahoo** (`?modo=real`) | Precios ajustados reales descargados de Yahoo Finance (`yfinance`) al último cierre hábil de NYSE y 36 modelos entrenados en Python. | `data_real/` (14 JSON + `cortes/` + `precios/`) | Operación real actualizada automáticamente sin servidor propio. |
+
+### ¿Qué se ejecuta dónde? (Modelo Conceptual Sin Servidor)
+
+| Componente | Dónde se ejecuta | Qué calcula o procesa |
+|:-----------|:-----------------|:----------------------|
+| **Pipeline Python (`pipeline/`)** | **GitHub Actions** (lun–vie `22:15 UTC`, dom `06:00 UTC` y manual) | Descarga OHLCV de Yahoo Finance, construye variables causales con embargo de 30 sesiones, entrena **36 modelos** (18 clasificadores + 18 regresores en scikit-learn, XGBoost, LightGBM y PyTorch), optimiza carteras (`cvxpy` + `pymoo`), ejecuta backtesting walk-forward, genera escenarios de estrés (`14_estres_y_correlacion.json`) y valida el contrato (`tools/validar_contrato.py`) antes de publicar en `data_real/`. |
+| **Contrato JSON (`data/`, `data_real/`)** | **Repositorio / GitHub Pages** | Almacena resultados precalculados y validados (presupuesto `< 15 MB`). |
+| **Interfaz Web (`HTML + CSS + JS`)** | **Navegador de la persona usuaria** | **No entrena modelos en el navegador:** lee los JSON publicados, gestiona el estado en la URL (`History API`), aplica formatos `Intl` e idiomas RTL/LTR y persiste en `localStorage` únicamente la lista de seguimiento, alertas, decisiones y órdenes simuladas. |
+
+---
+
+## 🖥️ 3. Las 18 Pantallas del Sistema y Enlaces Directos
+
+Base desplegada: **https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/**
+
+| Bloque | Pantalla | Descripción | Enlace Directo de Prueba |
+|:-------|:---------|:------------|:-------------------------|
+| **Mercado** | `index.html` | Panel de mercado, velas OHLCV y universo de 26 activos | [Abrir en modo real](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/index.html?modo=real) |
+| **Mercado** | `activo.html` | Detalle por símbolo, métricas, consenso y proyección | [`activo.html?modo=real&t=NVDA`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/activo.html?modo=real&t=NVDA) |
+| **Mercado** | `comparador.html` | Comparador Base 100 (30/60/120 sesiones) y correlación par-a-par | [`comparador.html?modo=real&activos=NVDA,MSFT,BVN,SPY&periodo=60`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/comparador.html?modo=real&activos=NVDA,MSFT,BVN,SPY&periodo=60) |
+| **Vigilancia** | `watchlist.html` | Lista de seguimiento, arrastrar/botón accesible y CRUD de alertas | [`watchlist.html?modo=real`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/watchlist.html?modo=real) |
+| **Modelos** | `recomendaciones.html` | Regla explícita derivada y filtro de señales en conflicto | [`recomendaciones.html?modo=real&estado=conflicto`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/recomendaciones.html?modo=real&estado=conflicto) |
+| **Modelos** | `clasificacion.html` | Mapa de calor binario estricto (`▲ SUBE` / `▼ BAJA`) de 18 modelos | [`clasificacion.html?modo=real&t=AAPL`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/clasificacion.html?modo=real&t=AAPL) |
+| **Modelos** | `regresion.html` | Regresión a 30 sesiones con mediana, banda p10–p90 y cono | [`regresion.html?modo=real&t=SPY`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/regresion.html?modo=real&t=SPY) |
+| **Cartera** | `optimizador.html` | Frontera de Markowitz y frentes multiobjetivo NSGA-II / NSGA-III | [`optimizador.html?modo=real`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/optimizador.html?modo=real) |
+| **Cartera** | `portafolios.html` | Carteras Conservador, Moderado y Agresivo con justificación | [`portafolios.html?modo=real&nivel=Moderado`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/portafolios.html?modo=real&nivel=Moderado) |
+| **Cartera** | `backtesting.html` | Evaluación walk-forward frente a `SPY`, `QQQ`, `EPU` y `1/N` | [`backtesting.html?modo=real`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/backtesting.html?modo=real) |
+| **Cartera (Nuevo W15)** | **`estres.html`** | **Simulador de estrés paramétrico y matriz de correlación** | [`estres.html?modo=real&cartera=Moderado&esc=choque_tecnologico`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/estres.html?modo=real&cartera=Moderado&esc=choque_tecnologico) |
+| **Operación** | `trading.html` | Órdenes simuladas con diálogo de vista previa/confirmación y `Ctrl+Z` | [`trading.html?modo=real&t=NVDA`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/trading.html?modo=real&t=NVDA) |
+| **Operación** | `ordenes.html` | Historial filtrable en hora local y exportación CSV | [`ordenes.html`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/ordenes.html) |
+| **Operación** | `leaderboard.html` | Liga ficticia comparada con el portafolio simulado local | [`leaderboard.html?modo=real`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/leaderboard.html?modo=real) |
+| **Cuenta** | `perfil.html`, `configuracion.html`, `ayuda.html`, `acercade.html` | Perfil, idioma/huso/tema, vaciado transparente de `localStorage`, glosario y créditos | [`index.html?lang=ar-EG`](https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/index.html?lang=ar-EG) |
 
 ---
 
 ## 👥 4. Integrantes del Equipo
 
-| N° | Apellidos y Nombres | Alias / Usuario GitHub | Rol Principal |
-|:--:|:--------------------|:-----------------------|:--------------|
-| 1  | Cordova Guerra, Josue Rodrigo | @nolitoxdgaa | Líder Técnico, Arquitectura Web & Modelo Conceptual |
-| 2  | [Integrante 2] | @[usuario-github] | Diseño de Interacción, Glosario & Módulos de Mercado |
-| 3  | [Integrante 3] | @[usuario-github] | Módulos Predictivos, Recomendaciones & Accesibilidad |
-| 4  | [Integrante 4] | @[usuario-github] | Módulos de Cartera, Trading Simulado & Historial |
-| 5  | [Integrante 5] | @[usuario-github] | Mediciones Web Vitals, Auditoría & Documentación |
+| N° | Apellidos y Nombres | Alias / GitHub | Rol en el Proyecto Final |
+|:--:|:--------------------|:---------------|:-------------------------|
+| 1 | Cordova Guerra, Josue Rodrigo | @nolitoxdgaa | Arquitectura Web, CI/CD GitHub Actions & Módulo de Estrés |
+| 2 | [Integrante 2] | @[usuario-github] | Prototipado Figma Make, Evaluación Heurística & Demo |
+| 3 | [Integrante 3] | @[usuario-github] | Módulos Predictivos, Accesibilidad WCAG 2.2 AA & i18n |
+| 4 | [Integrante 4] | @[usuario-github] | Módulos de Cartera, Trading Simulado & Mediciones |
+| 5 | [Integrante 5] | @[usuario-github] | Informe Final, Presentación PPT & Coordinación de Video |
 
 ---
 
-## 💻 5. Ejecución Local y Verificación
+## 💻 5. Ejecución Local y Suite de Pruebas (QA)
 
 ```bash
-# 1. Clonar el repositorio
+# 1. Clonar y levantar servidor estático local
 git clone https://github.com/nolitoxdgaa/Ernesto-Investing-Ai-IHC-.git
 cd Ernesto-Investing-Ai-IHC-
-
-# 2. Levantar servidor HTTP estático (requerido por fetch() y Service Worker)
 python -m http.server 8000
+# Abrir http://127.0.0.1:8000/index.html o http://127.0.0.1:8000/index.html?modo=real
 
-# 3. Abrir en el navegador
-# http://127.0.0.1:8000/index.html
-
-# 4. Ejecutar pruebas automáticas de integración (17 HTML + 13 JSON)
+# 2. Ejecutar las mismas verificaciones del workflow QA (.github/workflows/qa.yml)
+node --test "tests/unit/*.test.mjs"
 python test_integration.py
+python tools/validar_contrato.py data --modo profesor
+python tools/validar_contrato.py data_real --modo real
+python -m unittest discover -s tests/datos -p "test_*.py" -v
 ```
 
 ---
 
-## 📄 6. Créditos, Licencia y Veracidad (G.10)
+## 📄 6. Créditos, Atribución y Licencia (CC BY 4.0)
 
-- **Material base y 13 conjuntos de datos sintéticos:** © 2026 Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez (FISI-UNMSM), bajo licencia [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
-- **Referencia documental de contraste (G.3):** se consultó como referencia de alcance funcional el repositorio del Equipo A (`JosMart04/EquipoA_ErnestoInvestingAI`, commit `5619db6`, CC BY 4.0), desarrollando código e interfaz propios sobre nuestra base (`d8bd772`).
-- **Aviso ético:** todos los precios (anclados al cierre `2026-11-11`), pronósticos, probabilidades, frentes multiobjetivo y órdenes son **sintéticos y simulados** con fines exclusivamente educativos; nada constituye asesoría financiera ni recomendación real de inversión.
+- **Material base, contrato de datos, pipeline base de referencia (`mbaernestocr-tech/w14-investing-ai-linea-base`) y 13 conjuntos sintéticos DataLab:** © 2026 Prof. Mg. Ing. Ernesto D. Cancho-Rodríguez (FISI-UNMSM), distribuido bajo licencia [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE), con reconocimiento al sistema base desarrollado en el curso junto al Equipo A (`JosMart04/EquipoA_ErnestoInvestingAI`).
+- **Datos de mercado en `data_real/`:** obtenidos con fines exclusivamente educativos mediante `yfinance` a partir de Yahoo Finance (proyecto independiente no afiliado a Yahoo Inc.); excluidos de la licencia CC BY 4.0.
+- **Declaración de IA:** el uso de herramientas de IA generativa y los prompts literales ESLBHP de las Semanas 13, 14 y 15 se declaran íntegramente en [PROMPTS_USADOS.md](PROMPTS_USADOS.md).

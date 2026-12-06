@@ -70,6 +70,15 @@
       <tbody id="tb"></tbody>
     </table>
   </div>
+  <dialog id="confirm-ord-dlg" class="confirm-dlg" aria-labelledby="confirm-ord-title">
+    <h2 id="confirm-ord-title" style="margin-top:0">Confirmar orden simulada</h2>
+    <p class="tag sim" style="margin:0 0 .6rem">SIMULACIÓN EDUCATIVA · SIN DINERO REAL</p>
+    <div id="confirm-ord-body" style="font-size:.92rem;margin-bottom:.9rem"></div>
+    <div class="row" style="justify-content:flex-end;gap:.5rem">
+      <button type="button" id="confirm-ord-cancel">Revisar / Cancelar</button>
+      <button type="button" class="primary" id="confirm-ord-ok">Confirmar ejecución simulada</button>
+    </div>
+  </dialog>
 </main>
 <script>
 let D, S, wDemo;
@@ -155,7 +164,27 @@ window.init = async () => {
 
   $("#t").onchange = () => { EIA.clearInvalidRoute(); EIA.pushParam({ t: $("#t").value }, $("#t").value); updateEstimate(); };
   $("#q").oninput = updateEstimate;
-  $("#f").onsubmit = e => { e.preventDefault(); orden(); };
+  function solicitarConfirmacion() {
+    const tk = $("#t").value, q = parseInt($("#q").value, 10), lado = $("#s").value;
+    if (!(q >= 1)) return render("Ingrese una cantidad entera mayor o igual a 1.", 1);
+    const p = px(tk), monto = q * p, pos = S.posiciones.find(x => x.ticker === tk);
+    if (lado === "C" && monto > S.efectivo) return render(`Efectivo simulado insuficiente: requiere ${fmt.usd(monto)} y dispone de ${fmt.usd(S.efectivo)}.`, 1);
+    if (lado === "V" && (!pos || pos.cantidad < q)) return render(`Posición insuficiente en ${tk}: intenta vender ${q} y posee ${pos ? pos.cantidad : 0}.`, 1);
+    const cashAfter = lado === "C" ? S.efectivo - monto : S.efectivo + monto;
+    const dlg = $("#confirm-ord-dlg");
+    $("#confirm-ord-body").innerHTML = `
+      <dl class="metrics">
+        <dt>Operación</dt><dd class="${lado === 'C' ? 'up' : 'dn'}">${lado === "C" ? "▲ COMPRA SIMULADA" : "▼ VENTA SIMULADA"}</dd>
+        <dt>Activo y cantidad</dt><dd>${q} unidades de ${tk}</dd>
+        <dt>Precio unitario de corte</dt><dd>${fmt.usd(p)}</dd>
+        <dt>Monto estimado total</dt><dd>${fmt.usd(monto)}</dd>
+        <dt>Efectivo tras ejecutar</dt><dd>${fmt.usd(cashAfter)}</dd>
+      </dl>`;
+    dlg.showModal();
+  }
+  $("#confirm-ord-cancel").onclick = () => $("#confirm-ord-dlg").close();
+  $("#confirm-ord-ok").onclick = () => { $("#confirm-ord-dlg").close(); orden(); };
+  $("#f").onsubmit = e => { e.preventDefault(); solicitarConfirmacion(); };
   $("#rs").onclick = () => {
     const prev = JSON.parse(JSON.stringify(S));
     S = JSON.parse(JSON.stringify(wDemo.portafolio_demo));

@@ -56,5 +56,11 @@
   "undone_msg": "操作を元に戻しました。",
   "not_found_title": "ページまたは銘柄が見つかりません",
   "back_to_market": "市場ダッシュボードへ戻る",
-  "today": "本日"
+  "today": "本日",
+  "nav_estres": "ストレステスト・相関",
+  "estres_title": "ストレステスト・相関分析",
+  "mode_label": "データソース",
+  "mode_datalab": "🧪 DataLab（合成）",
+  "mode_real": "📡 実データ・Yahoo",
+  "disclaimer_real": "Yahoo Finance 実データ（基準日 {corte}）・教育目的（投資助言ではありません）。"
 }

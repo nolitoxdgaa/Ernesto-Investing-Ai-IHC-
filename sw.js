@@ -1,5 +1,5 @@
 /* Service Worker - Ernesto Investing AI (W14 PWA Cascarón + Datos Sintéticos) */
-const CACHE_NAME = 'eia-shell-w14-v1';
+const CACHE_NAME = 'eia-shell-w15-v1';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const SHELL_ASSETS = [
   './optimizador.html',
   './portafolios.html',
   './backtesting.html',
+  './estres.html',
   './trading.html',
   './ordenes.html',
   './leaderboard.html',
@@ -32,6 +33,8 @@ const SHELL_ASSETS = [
   './js/optimizador.js',
   './js/portafolios.js',
   './js/backtesting.js',
+  './js/estres.js',
+  './favicon.ico',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './data/01_universo_tickers.json',

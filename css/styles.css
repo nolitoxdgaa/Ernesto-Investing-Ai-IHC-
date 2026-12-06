@@ -57,10 +57,13 @@ h2{font-size:1.15rem;margin:1.1rem 0 .45rem}h3{font-size:1rem;margin:.9rem 0 .3r
 .grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
 #kpis{min-height:6.9rem}
 @media (max-width:900px){#kpis{min-height:12.4rem}}
-#cmp-chips,#quick-drag{min-height:2.25rem}
+#cmp-chips,#quick-drag{min-height:2.65rem}
 #est-cost,#cmp-msg{min-height:1.35rem}
 body[data-page="recomendaciones"] .tw{min-height:26rem}
 body[data-page="ordenes"] .tw{min-height:13.5rem}
+body[data-page="comparador"] .tw{min-height:14.2rem}
+body[data-page="estres"] .tw{min-height:16rem}
+#cmp-corr-box{min-height:3.2rem;display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
 .storage-note{min-height:3.1rem}
 .card{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:.95rem;min-width:0}
 .kpi .v{font-size:1.55rem;font-weight:700;min-height:2.2rem}.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
@@ -152,3 +155,8 @@ html[dir="rtl"] .num-ltr{direction:ltr;display:inline-block;unicode-bidi:isolate
 
 @media (max-width:960px){.cards3{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:780px){:root{--bar-h:5.6rem}.bar{padding:.35rem .65rem;gap:.35rem}.chart{height:18rem;min-height:18rem}main{padding:.5rem .75rem 2.5rem}.big{font-size:1.55rem}}
+
+.modo-sel{background:var(--hl);border:1px solid var(--ac);font-weight:600;color:var(--fg)}
+dialog.confirm-dlg{border:2px solid var(--ac);border-radius:12px;background:var(--panel);color:var(--fg);padding:1.1rem 1.25rem;max-width:29rem;width:calc(100% - 1.5rem);box-shadow:0 18px 42px rgba(0,0,0,.35)}
+dialog.confirm-dlg::backdrop{background:rgba(0,0,0,.5)}
+.corr-cell{font-variant-numeric:tabular-nums;text-align:center;font-size:.82rem;padding:.35rem .4rem}

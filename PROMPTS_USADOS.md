@@ -347,3 +347,81 @@ Es un sistema con datos sintéticos y predicciones simuladas.
   <verification>Comprobar cada URL, atajo y captura en el sitio publicado.</verification>
 </prompt>
 ```
+
+
+---
+
+# 🚀 Semana 15 · Proyecto Final: CI/CD con GitHub Actions, Modo Real Yahoo y Módulo Nuevo #18 (ESLBHP)
+
+> **Declaración de Uso de IA en el Proyecto Final (Regla F.8 #5):** Durante la Semana 15 se empleó asistencia de IA generativa guiada por los prompts oficiales **ESLBHP P01 a P08** para planificar la integración de infraestructura CI/CD, auditar heurísticas de usabilidad y reglas del contrato de datos (Línea A), redactar el prompt del prototipo en Figma Make e implementar el **Módulo #18: Simulador de Estrés y Correlación (`estres.html`, `js/estres.js`, `pipeline/estres.py`)** siguiendo la receta de 6 pasos (Línea C), configurar `.github/workflows/qa.yml` y `actualizar-datos.yml`, y ejecutar mediciones reproducibles antes/después en Playwright (`PRUEBA_TECNICA_BOT`, Línea B). Todo el código fue ejecutado y verificado localmente y en GitHub Actions. El video expositivo es grabado y presentado íntegramente por las personas del equipo operando el sitio público en vivo (nunca generado con NotebookLM ni Gemini).
+
+### Prompt P01 (W15) — Planificar la expansión hacia el proyecto final
+```xml
+<prompt id="P01" nombre="Planificar la expansión de la línea base hacia el proyecto final del equipo">
+  <role>Eres líder técnico de un equipo de IHC que planifica con alcance realista y evidencia.</role>
+  <context>Curso IHC (202W0606 · UNMSM · Sesión 15). Evolución de nuestro repositorio propio (commit de partida w15-antes: 8de8dbb) integrando pipeline Python, modo Reales · Yahoo, GitHub Actions (QA y actualización) y las tres líneas A, B y C.</context>
+  <task>
+1. Evalúa la brecha entre nuestro cierre W14 (8de8dbb) y los requisitos F.4/F.7 del proyecto final.
+2. Define las tres líneas: A (evaluar con heurísticas de Nielsen + WCAG 2.2), B (mejorar comparador.html y trading.html midiendo CLS/LCP antes y después) y C (extender con el Módulo #18 Simulador de Estrés y Correlación).
+3. Asigna entregables, evidencias verificables y controles de riesgo.
+  </task>
+  <constraints>No modificar data/; no editar data_real/ a mano; conservar atribución CC BY 4.0.</constraints>
+  <output>Plan estructurado por fases y tabla Línea | Entregable | Evidencia.</output>
+  <verification>Contrastar que los 6 criterios de la rúbrica F.7 (20 pts) tengan evidencia directa.</verification>
+</prompt>
+```
+
+### Prompt P02 (W15) — Evaluar módulos con Heurísticas de Nielsen y WCAG 2.2 (Línea A)
+```xml
+<prompt id="P02" nombre="Evaluar un módulo con un método del curso y documentar hallazgos">
+  <role>Eres evaluador de usabilidad y accesibilidad que solo afirma lo que observa.</role>
+  <context>Inspección sobre el estado w15-antes (8de8dbb) de optimizador.html, comparador.html, trading.html, backtesting.html y ayuda.html.</context>
+  <task>
+1. Aplica las 10 heurísticas de Nielsen, WCAG 2.2 AA y las reglas del contrato R-DAT-03.
+2. Documenta cada hallazgo con severidad 0–4, selector o línea literal y corrección verificable.
+  </task>
+  <constraints>Sin evidencia literal se marca «No verificable»; no inventar citas de usuarios.</constraints>
+  <output>CSV oficial 26.12.04.W15.T15_hallazgos_evaluacion_W15.csv con 6 hallazgos verificados y corregidos.</output>
+  <verification>Reproducir antes y comprobar la corrección con tests unitarios y navegador.</verification>
+</prompt>
+```
+
+### Prompt P03 (W15) — Diseñar el prototipo en Figma Make del Módulo #18 (Línea C)
+```xml
+<prompt id="P03" nombre="Diseñar un prototipo en Figma Make para un módulo nuevo">
+  <role>Eres diseñador de interacción que escribe prompts precisos para Figma Make.</role>
+  <context>Nuevo módulo #18 «Simulador de estrés y correlación» (estres.html) para Ernesto Investing AI.</context>
+  <task>
+1. Diseña en Figma Make una pantalla coherente con la hoja de estilos del sistema (fondo claro #F6F8FB, tarjetas blancas #FFFFFF, azul primario #0B4F9C, controles diferenciados con acentos suaves, foco visible 3px y objetivos táctiles >= 24 px).
+2. Incluye: barra superior con selector DataLab / Reales · Yahoo, migas «Inicio › Cartera › Simulador de estrés», aviso educativo permanente, selector de cartera (Moderado, Conservador, Agresivo, 1/N, Mi cartera simulada) y selector de escenario (Caída S&P 500 -10%, Choque Nasdaq -15%, Choque minero Perú -12%, Cola CVaR 95%).
+3. Muestra 4 KPIs, gráfico horizontal de contribución por activo, diagnóstico textual, matriz de correlación con doble canal (cifra + símbolo ▲/■/▼ + etiqueta Alta/Media/Baja) y estados de carga, cartera personal vacía y error.
+  </task>
+  <constraints>Nunca usar solo color; mantener clasificación estrictamente binaria SUBE/BAJA; textos en es-PE.</constraints>
+  <output>Prototipo interactivo en Figma Make y lista de verificación previa a codificar.</output>
+  <verification>Revisar contraste >= 4,5:1, objetivos >= 24 px y vista móvil de 375 px sin desborde.</verification>
+</prompt>
+```
+
+### Prompt P04 (W15) — Programar el Módulo #18 siguiendo la receta de 6 pasos (Línea C)
+```xml
+<prompt id="P04" nombre="Programar el módulo nuevo siguiendo la receta de la línea base">
+  <role>Eres desarrollador que verifica con pruebas automáticas todo lo que genera.</role>
+  <context>Receta oficial F.4.3 sobre Ernesto Investing AI.</context>
+  <task>
+1. Genera pipeline/estres.py registrado en pipeline/ejecutar.py -> produce data_real/14_estres_y_correlacion.json y documenta sección 10 en docs/CONTRATO_DATOS.md + validación en tools/validar_contrato.py.
+2. Crea estres.html con contenedores anti-CLS y atributos ARIA.
+3. Crea js/estres.js con modelo de vista puro exportable en Node + renderizado en cliente con History API (?cartera=&esc=).
+4. Registra estres.html en NAV_GROUPS (js/common.js) y en SHELL_ASSETS (sw.js).
+5. Añade claves en locales/es-PE.json, en-US.json, ar-EG.json, ja-JP.json y qu-PE.json.
+6. Crea tests/unit/estres.test.mjs y tests/unit/integridad_pwa_i18n.test.mjs.
+  </task>
+  <constraints>Cero cifras escritas a mano; no tocar data/; comentarios en español; sin secretos.</constraints>
+  <output>Código ejecutable completo y pruebas en verde.</output>
+  <verification>Ejecutar node --test, validar_contrato.py en ambos modos y recorrido Playwright E2E.</verification>
+</prompt>
+```
+
+### Prompts P05, P06, P07 y P08 (W15) — CI/CD Actions, Medición Antes/Después y Preparación de Sustentación
+- **P05 (Diagnóstico Pages y Actions):** verificación de permisos `contents: write` y `pages: write` en `actualizar-datos.yml`, concurrencia segura, commit exclusivo en `data_real/` y validación en `qa.yml`.
+- **P06 (Medición Antes y Después — Línea B):** ejecución automatizada (`PRUEBA_TECNICA_BOT`) en `medir_y_probar_e2e_w15.py` comparando `w15-antes` vs. `w15-despues` (3 repeticiones, mediana).
+- **P07 y P08 (Guion de exposición en video de 45–60 min y banco de preguntas de defensa):** consolidados en la guía de equipo para grabación humana en vivo a 1080p.
