@@ -75,10 +75,13 @@ Base desplegada: **https://nolitoxdgaa.github.io/Ernesto-Investing-Ai-IHC-/**
 | N° | Apellidos y Nombres | Alias / GitHub | Rol en el Proyecto Final |
 |:--:|:--------------------|:---------------|:-------------------------|
 | 1 | Cordova Guerra, Josue Rodrigo | @nolitoxdgaa | Arquitectura Web, CI/CD GitHub Actions & Módulo de Estrés |
-| 2 | [Integrante 2] | @[usuario-github] | Prototipado Figma Make, Evaluación Heurística & Demo |
-| 3 | [Integrante 3] | @[usuario-github] | Módulos Predictivos, Accesibilidad WCAG 2.2 AA & i18n |
-| 4 | [Integrante 4] | @[usuario-github] | Módulos de Cartera, Trading Simulado & Mediciones |
-| 5 | [Integrante 5] | @[usuario-github] | Informe Final, Presentación PPT & Coordinación de Video |
+| 2 | Tapia Urbina, Juan Martín| @marjpw | Prototipado Figma Make, Evaluación Heurística & Demo |
+| 3 | Cavero Jumenez, Omar Stefano| @JohnDoe0902 | Módulos Predictivos, Accesibilidad WCAG 2.2 AA & i18n |
+| 4 | Reyes Reyes, Johan Smith | @Johan-R166 | Modulos predictivos, Accesibilidad WCAG 2.2 AA & i18n |
+| 5 | Ventura Enciso, Alan Jesús | @OneMore24 | Módulos de Cartera, Trading Simulado & Mediciones |
+| 6 | Facundo Vargas, Luis Fernando | @luis.facundo@unmsm.edu.pe |Trading Simulado & Mediciones|
+| 7 | Lopez Huaccachi, Yandira Deisy | @yandiralopezh@gmail.com | Informe Final, Presentación PPT & Coordinación de Video |
+| 8 | Gutiérrez Flores, Luis Alessandro | @Luis Samm| Informe, PPT y Video |
 
 ---
 
